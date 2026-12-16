@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horst Arts and Music Festival 2027</title>
+<link rel="stylesheet" href="https://use.typekit.net/kab7yxv.css">
+<style>
+:root{
+  --mint:#E6F0E8;      /* lightest green  C14 M0 Y12 K0   */
+  --lime:#CED429;      /* C28 M0 Y100 K0  */
+  --green:#62A96F;     /* C77 M0 Y72 K0   */
+  --ink:#0C2A22;       /* darkest green C89 M57 Y69 K79 */
+  --magenta:#C51378;   /* C0 M97 Y7 K0    */
+  --pink:#C971A6;      /* C7 M68 Y0 K0    */
+  --head:"fuuld",sans-serif;
+  --body:"host-grotesk",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mint);color:var(--ink);font-family:var(--body);font-weight:500;font-size:18px;line-height:1.55}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+ul{list-style:none}
+
+/* headings: Fuuld Regular with stroke */
+.h1,.h2,.h3{font-family:var(--head);font-weight:400;color:var(--magenta);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;line-height:1.02;letter-spacing:.01em}
+.h1{font-size:clamp(48px,9vw,132px)}
+.h2{font-size:clamp(38px,6vw,84px)}
+.h3{font-size:clamp(26px,3.4vw,44px);-webkit-text-stroke-width:1.5px}
+.sub{font-family:var(--head);font-weight:400;color:var(--ink);font-size:clamp(20px,2.2vw,28px);line-height:1.2}
+
+/* layout */
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.wrap.wide{width:min(1560px,100% - 48px)}
+section{padding:96px 0;position:relative;overflow:hidden}
+.band-dark{background:var(--ink);color:var(--mint)}
+.band-green{background:var(--green);color:var(--ink)}
+.band-lime{background:var(--lime);color:var(--ink)}
+.band-pink{background:var(--pink);color:var(--ink)}
+.band-dark .h2,.band-dark .h3,.band-dark .h1{color:var(--lime)}
+.band-dark .sub{color:var(--lime)}
+.band-lime .h1,.band-lime .h2,.band-lime .h3,.band-green .h1,.band-green .h2,.band-green .h3,.band-pink .h1,.band-pink .h2,.band-pink .h3{color:var(--mint)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:var(--mint);border-bottom:3px solid var(--ink)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0}
+.logo{font-family:var(--head);font-size:40px;color:var(--magenta);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-decoration:none;line-height:1}
+nav ul{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{display:block;text-decoration:none;font-family:var(--head);font-size:20px;color:var(--ink);padding:8px 18px;border:3px solid transparent;border-radius:999px}
+nav a:hover,nav a.on{background:var(--lime);border-color:var(--ink)}
+
+/* hero */
+.hero{background:var(--mint);padding:72px 0 96px;min-height:78vh;display:flex;align-items:center}
+.hero .wrap{position:relative;z-index:2}
+.hero .date{font-family:var(--head);font-size:clamp(28px,4vw,56px);color:var(--ink);margin-top:20px}
+.cell{position:absolute;overflow:visible;z-index:1}
+.c1{width:min(520px,60vw);right:-90px;top:-40px}
+.c2{width:min(300px,40vw);right:26%;bottom:-70px}
+.c3{width:min(220px,30vw);left:-60px;bottom:-40px}
+
+/* theme */
+.theme-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+.theme p{margin-bottom:1.1em;max-width:62ch}
+.theme .lead{font-family:var(--head);font-size:clamp(28px,3.4vw,46px);line-height:1.1;color:var(--lime);margin-bottom:.8em}
+
+/* lineup (music + arts share the same list style) */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 40px}
+.tab{font-family:var(--head);font-size:20px;background:transparent;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:8px 22px;cursor:pointer}
+.tab:hover{background:var(--mint)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
+.lineup{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:clamp(20px,2.4vw,30px);line-height:1.3}
+.lineup li{display:inline-flex;align-items:center}
+.lineup a,.lineup span{display:inline-block;padding:2px 0;text-decoration:none;border-bottom:3px solid transparent}
+.lineup a{border-bottom-color:var(--magenta)}
+.lineup a:hover,.lineup a:focus{background:var(--ink);color:var(--lime);border-bottom-color:var(--ink)}
+.lineup li:not(:last-child)::after{content:"•";margin-left:14px;color:var(--magenta)}
+.day{margin-bottom:44px}
+.day .h3{margin-bottom:16px}
+/* arts colour combination */
+.arts-intro{max-width:70ch;margin:24px 0 40px}
+.lineup.arts li:not(:last-child)::after{color:var(--ink)}
+.lineup.arts a{border-bottom-color:var(--ink)}
+.lineup.arts a:hover,.lineup.arts a:focus{background:var(--mint);color:var(--ink);border-bottom-color:var(--mint)}
+
+/* timetable */
+.tt-head{margin-bottom:36px}
+.tt-scroll{overflow-x:auto;padding-bottom:12px}
+.tt-grid{display:grid;min-width:1428px;grid-template-columns:64px repeat(9,minmax(144px,1fr));column-gap:8px}
+.tt-stagehead{border:3px solid var(--ink);border-radius:20px;padding:12px 12px 14px;margin-bottom:12px;background:var(--ink);color:var(--mint);min-height:128px}
+.tt-stagehead h3{font-family:var(--head);font-weight:400;font-size:24px;line-height:1.05;color:var(--lime);margin-bottom:6px}
+.tt-stagehead span{display:block;font-size:12px;line-height:1.3}
+.tt-col{position:relative;background-image:repeating-linear-gradient(to bottom,var(--ink) 0 2px,transparent 2px var(--h));border-right:2px solid var(--ink);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tt-axis{position:relative;border:0;background:none}
+.tt-axis b{position:absolute;right:8px;transform:translateY(-50%);font-family:var(--head);font-weight:400;font-size:17px;color:var(--ink)}
+.tt-axis b.first{transform:none}
+.blk{position:absolute;left:3px;right:3px;border:2px solid var(--ink);border-radius:14px;padding:8px 10px;overflow:hidden;font-size:14px;line-height:1.2;background:var(--lime);color:var(--ink)}
+.blk time{display:block;font-family:var(--head);font-size:14px;margin-bottom:3px;white-space:nowrap}
+.blk.short{padding:0 8px;font-size:11px;line-height:1.1;border-radius:10px}
+.blk.short time{display:inline;margin:0 6px 0 0;font-size:11px}
+.blk.k0{background:var(--lime)}
+.blk.k1{background:var(--green)}
+.blk.k2{background:var(--pink)}
+.blk.k3{background:var(--magenta);color:var(--mint)}
+.blk a{text-decoration:none;border-bottom:2px solid var(--ink)}
+.blk.k3 a{border-bottom-color:var(--mint)}
+.blk a:hover{background:var(--ink);color:var(--lime);border-bottom-color:var(--ink)}
+.blk .nm{font-weight:500}
+
+/* info/practical */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about{max-width:72ch;position:relative;z-index:2}
+.about p{margin-bottom:1em}
+.cols p{margin-bottom:1em;max-width:62ch}
+details{border-top:3px solid var(--ink)}
+details:last-of-type{border-bottom:3px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--head);font-size:clamp(24px,2.6vw,34px);padding:20px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:36px;line-height:1;flex:none}
+details[open]>summary::after{content:"–"}
+summary:hover{color:var(--magenta)}
+.band-green summary:hover{color:var(--mint)}
+details .body{padding:0 0 28px;max-width:72ch}
+details .body p{margin-bottom:1em}
+.band-dark details{border-color:var(--lime)}
+.band-dark summary{color:var(--lime)}
+.band-dark summary:hover{color:var(--mint)}
+.btn{display:inline-block;font-family:var(--head);font-size:20px;text-decoration:none;background:var(--magenta);color:var(--mint);border:3px solid var(--ink);border-radius:999px;padding:10px 26px;margin-top:6px}
+.btn:hover{background:var(--lime);color:var(--ink)}
+.link{color:var(--magenta);text-underline-offset:4px}
+.band-dark .link{color:var(--lime)}
+.band-green .link,.band-lime .link,.band-pink .link{color:var(--ink)}
+
+/* footer */
+footer{background:var(--ink);color:var(--mint);padding:72px 0 48px}
+footer .logo{font-size:64px;color:var(--lime)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px}
+footer ul li{margin-bottom:.4em}
+footer .nolink{font-family:var(--head);font-size:22px}
+footer a{text-decoration:none;font-family:var(--head);font-size:22px}
+footer a:hover{color:var(--lime)}
+
+/* detail pages */
+.detail{padding:72px 0 120px;min-height:70vh;position:relative;overflow:hidden}
+.detail .back{display:inline-block;margin-bottom:36px;font-family:var(--head);font-size:20px;text-decoration:none;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 20px}
+.detail .back:hover{background:var(--mint)}
+.detail .text{max-width:70ch;margin-top:32px;position:relative;z-index:2}
+.detail .text p{margin-bottom:1.1em}
+.photo{margin-top:32px;max-width:760px;position:relative;z-index:2}
+.photo img,.photo .ph{width:100%;border:3px solid var(--ink);border-radius:20px}
+.photo .ph{aspect-ratio:3/2;background:var(--mint)}
+.photo figcaption{margin-top:8px;font-size:15px}
+.detail iframe{width:100%;max-width:760px;height:166px;border:0;margin-top:20px;border-radius:20px;position:relative;z-index:2}
+.detail .sc{display:block;margin-top:14px;position:relative;z-index:2;word-break:break-all;max-width:760px}
+.detail .h1{position:relative;z-index:2;font-size:clamp(44px,8vw,110px)}
+
+@media (max-width:860px){
+  .theme-grid,.cols,.foot{grid-template-columns:1fr;gap:32px}
+  section{padding:64px 0}
+  header.top .wrap{flex-direction:column;align-items:flex-start;gap:8px}
+  nav ul{justify-content:flex-start}
+  nav a{font-size:18px;padding:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* page backgrounds */
+.band-magenta{background:var(--magenta);color:var(--mint)}
+.band-magenta .h1,.band-magenta .h2,.band-magenta .h3,.band-magenta .link{color:var(--mint)}
+.band-mint{background:var(--mint);color:var(--ink)}
+/* landing page on the darkest green */
+.hero.band-dark{background:var(--ink)}
+.band-dark .date,.hero.band-dark .date,.band-dark .tab,.band-dark .tt-axis b{color:var(--mint)}
+.band-dark .tab{border-color:var(--mint)}
+.band-dark .tab:hover{background:var(--mint);color:var(--ink)}
+.band-dark .tab[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.band-dark .lineup a:hover,.band-dark .lineup a:focus{background:var(--lime);color:var(--ink);border-bottom-color:var(--lime)}
+.band-dark .lineup.arts li:not(:last-child)::after{color:var(--pink)}
+.band-dark .lineup.arts a{border-bottom-color:var(--pink)}
+.band-dark .tt-stagehead{border-color:var(--mint)}
+.band-dark .tt-col{background-image:repeating-linear-gradient(to bottom,rgba(230,240,232,.4) 0 2px,transparent 2px var(--h));border-color:rgba(230,240,232,.4)}
+footer{border-top:3px solid var(--lime)}
+
+.h1,.h2{-webkit-text-stroke:3pt var(--ink);paint-order:stroke fill}
+.h3{-webkit-text-stroke:0}
+.band-dark .h1,.band-dark .h2{color:var(--magenta);-webkit-text-stroke-color:var(--mint)}
+.band-dark .h3{-webkit-text-stroke:0}
+
+header.top{background:var(--hbg,var(--mint))}
+body[data-page="home"]{--hbg:var(--ink)}
+body[data-page="about"]{--hbg:var(--magenta)}
+body[data-page="artist"],body[data-page="art"]{--hbg:var(--pink)}
+body[data-page="home"] nav a,body[data-page="about"] nav a{color:var(--mint)}
+body[data-page] nav a:hover,body[data-page] nav a.on{color:var(--ink)}
+body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[data-page="art"] header .logo{color:var(--mint)}
+
+.band-photo{display:block;width:100%;height:clamp(260px,75vh,820px);object-fit:cover}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;position:relative;z-index:2}
+.about-photos{display:grid;gap:24px}
+.about-photos img,.photo img{width:100%;border-radius:20px;border:3px solid var(--ink)}
+.photo.gallery{max-width:1100px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.photo.gallery img:first-child,.photo.gallery figcaption{grid-column:1/-1}
+.photo.gallery img:not(:first-child){height:100%;aspect-ratio:2/3;object-fit:cover}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.photo.gallery{gap:8px}}
+</style>
+</head>
+<body data-page="about">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="hA" d="M50 6 C43 6 41 18 38 23 C30 20 20 21 16 29 C12 37 25 40 25 47 C25 54 10 55 12 65 C14 75 28 70 32 75 C34 83 38 95 50 95"></path>
+    <path id="hB" d="M50 4 C44 4 44 14 41 20 C34 16 24 12 20 20 C16 28 28 31 30 37 C20 40 6 40 6 50 C6 60 20 60 30 63 C28 69 16 72 20 80 C24 88 34 84 41 80 C44 86 44 96 50 96"></path>
+    <path id="hC" d="M50 10 C40 10 36 22 30 26 C24 24 14 28 14 38 C14 46 22 48 22 54 C22 60 12 64 14 74 C16 84 30 80 36 82 C40 90 44 94 50 94"></path>
+    <symbol id="cellA" viewBox="0 0 100 100" overflow="visible">
+      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
+        <g transform="translate(50 50) scale(1.16) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
+      </g>
+      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
+    </symbol>
+    <symbol id="cellB" viewBox="0 0 100 100" overflow="visible">
+      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(50 50) scale(1.28) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
+        <g transform="translate(50 50) scale(1.14) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
+      </g>
+      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
+    </symbol>
+    <symbol id="cellC" viewBox="0 0 100 100" overflow="visible">
+      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
+        <g transform="translate(50 50) scale(1.15) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
+      </g>
+      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Horst">Horst</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="about.html" data-nav="about" class="on">About</a></li>
+
+        <li><a href="faq.html" data-nav="faq">FAQ</a></li>
+
+      </ul>
+
+    </nav>
+  </div>
+
+</header>
+
+<main id="app">
+  <section class="detail band-magenta" style="min-height:80vh">
+    <svg class="cell" viewBox="0 0 100 100" style="--cf:#CED429;--cs:#0C2A22;--cr:#E6F0E8;width:min(420px,50vw);right:-80px;top:40px"><use href="#cellB"></use></svg>
+    <div class="wrap">
+      <h1 class="h1" style="margin-bottom:56px">ABOUT</h1>
+
+      <div class="about-grid">
+      <div class="about">
+        <div>
+          <h2 class="h3" style="margin-bottom:14px">MISSION</h2>
+
+          <p>Horst is a movement dedicated to developing talent, cities &amp; spaces. We blend &amp; celebrate the worlds of arts, architecture &amp; music. We build Labs, Exhibitions, and Festivals as momentums for the better.</p>
+
+                    <h2 class="h3" style="margin:48px 0 14px">HISTORY</h2>
+
+          <p>Horst originated in 2014 on the site of the Horst Castle in Holsbeek. Over the years, it grew into an internationally renowned platform for cutting-edge electronic music and inventive in-situ art and architecture.</p>
+
+          <p>Horst aligns a three-day immersive music festival with longer-term trajectories in which architects are invited to create unique stages and dance floors, and in which contemporary artists are commissioned to enter into dialogue with their surroundings through site-specific new productions.</p>
+
+          <p>In 2019, Horst Arts &amp; Music moved to ASIAT, Vilvoorde, and expanded its activities by pushing the crossdisciplinary agenda, collaborating with a new curator, and installing the Lab-trajectory to inspire the next generation of young creatives and unravel their own talent.</p>
+
+          <p>At ASIAT - a former military terrain currently being reimagined as a new urban district - Horst shapes and envisions potential futures. We examine how art, architecture, and music activate a city, its inhabitants and nurture its bottom-up development. As a catalyst of artistic experiments, Horst stimulates urban spaces in transition. With a practice that includes theoretical and self-reflexive research, as well as artistic physical output, Horst generates dynamic, attractive and accessible public spaces. In this borough of Vilvoorde, somewhat 10 km north from Brussels, Horst unearths the potential of art in public space and community-oriented collabs.</p>
+
+          <p>Horst takes place outside the usual hotspots for arts in Flanders and Belgium, but strives to introduce a high-quality artistic experience to a wide audience. This urge to activate the periphery stands in close dialogue with wanting to present contemporary art outside of its conditioned white cube context, thus addressing more diverse audiences.</p>
+
+          <p>The three-day music festival, with an experimental curated selection of newcomers alongside solid fixtures of the electronic music scene, has the ambition to transform ASIAT into a dynamic and explosive site, resonating with all kinds of audiences. It wants to show the potential of rave as a regenerative force, as a trigger for solidarity and congeniality, and as a reminder to join forces.</p>
+
+          <h2 class="h3" style="margin:48px 0 14px">CONTACT</h2>
+
+          <p>For general inquiries, please email us at <a class="link" href="mailto:info@horstartsandmusic.com">info@horstartsandmusic.com</a></p>
+
+          <p>For press inquiries, please email us at <a class="link" href="mailto:press@horstartsandmusic.com">press@horstartsandmusic.com</a></p>
+
+          <h2 class="h3" style="margin:48px 0 14px">ADRESS</h2>
+
+          <p>Asiat Park,<br>Mechelsesteenweg 255,<br>1800 Vilvoorde<br>Belgium</p>
+
+        </div>
+
+      </div>
+
+      <div class="about-photos">
+        <img src="images/koeltoren-wolken.jpg" alt="Cooling tower in clouds of smoke">
+        <img src="images/koeltoren-gras.jpg" alt="Base of a cooling tower behind tall grass">
+      </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="index.html">Horst</a></div>
+
+    <ul>
+      <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
+
+      <li><a href="https://horstartsandmusic.com/editorial">Editorial</a></li>
+
+      <li><a href="https://horstartsandmusic.com/archive">Archive</a></li>
+
+      <li><a href="https://horstartsandmusic.bigcartel.com/products">Shop</a></li>
+
+      <li><a href="https://horstartsandmusic.com/faq/festival">FAQ</a></li>
+
+      <li><a href="https://horstartsandmusic.com/internships">Internships</a></li>
+
+      <li><a href="https://horstartsandmusic.com/jobs">Jobs</a></li>
+
+      <li><span class="nolink">Press</span></li>
+
+      <li><a href="https://horstartsandmusic.com/partners">Partners</a></li>
+
+    </ul>
+
+    <ul>
+      <li><a href="https://www.instagram.com/horstartsandmusic/" target="_blank" rel="noopener">Instagram</a></li>
+
+      <li><a href="https://www.facebook.com/horstartsandmusic/" target="_blank" rel="noopener">Facebook</a></li>
+
+      <li><a href="https://www.youtube.com/channel/UC0kdj044melq7HwM1FhcRRA" target="_blank" rel="noopener">Youtube</a></li>
+
+      <li><a href="https://www.tiktok.com/@horstartsandmusic" target="_blank" rel="noopener">TikTok</a></li>
+
+    </ul>
+
+  </div>
+
+</footer>
+</body>
+</html>
