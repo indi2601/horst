@@ -220,13 +220,23 @@ footer .logo img{height:90px}
 .dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
 .dots button[aria-current="true"]{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
+
+/* v3: no rounded corners, photo frames */
+*,*::before,*::after{border-radius:0!important}
+.photo img,.about-photos img,.slides,.photo .ph{border:3pt solid var(--ink);outline:3pt solid var(--ink);outline-offset:8px}
+.about-photos{gap:36px}
+.photo{margin-bottom:12px}
+.slider .track img{border:0;outline:0}
+.band-wrap{background:var(--ink);padding:64px 0}
+.band-photo{width:min(1560px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px);border:3pt solid var(--mint);outline:3pt solid var(--mint);outline-offset:8px}
+.about-grid{padding:0 8px}
 </style>
 </head>
 <body data-page="artist">
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -240,8 +250,8 @@ footer .logo img{height:90px}
 
 </header>
 
-<main id="app"><section class="detail band-pink"><img class="cell" src="images/shape-7.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">Heléna Star</h1>
-<figure class="photo"><img src="images/helena-star.jpg" alt="Heléna Star"></figure>
+<main id="app"><section class="detail band-pink"><img class="cell" src="Asset%207horst.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">Heléna Star</h1>
+<figure class="photo"><img src="Helena%20star%20Large%20copygm.jpg" alt="Heléna Star"></figure>
 <div class="text"><p>Star by name, star by nature, Heléna Star is one of the most exciting DJs to emerge in the UK in recent years. From DJ sets replete with bubbling house and garage at venues like fabric and Corsica Studios, to the soulful, global sounds she broadcasts via her regular programs on Voices Radio and Foundation FM (London) and Half Moon (Brooklyn), Star’s larger than life attitude can be felt within everything she does. With logic1000, she runs the podcast ‘Therapy’ about balancing being a parent with working in the creative industries, while in 2025 the BBC named her a rising star as part of the ‘Annie Nightingale Pioneers’ programme. Helena’s set at Horst will be her Belgian debut, so don’t miss it!</p>
 </div>
 <iframe title="SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Ffoundation-fm%2Fhelena-star-03092025-foundationfm&amp;color=%23C51378&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe><a class="sc link" href="https://soundcloud.com/foundation-fm/helena-star-03092025-foundationfm?utm_source=clipboard&amp;utm_campaign=wtshare&amp;utm_medium=widget&amp;utm_content=https%253A%252F%252Fsoundcloud.com%252Ffoundation-fm%252Fhelena-star-03092025-foundationfm" target="_blank" rel="noopener">https://soundcloud.com/foundation-fm/helena-star-03092025-foundationfm?utm_source=clipboard&amp;utm_campaign=wtshare&amp;utm_medium=widget&amp;utm_content=https%253A%252F%252Fsoundcloud.com%252Ffoundation-fm%252Fhelena-star-03092025-foundationfm</a></div>
@@ -250,7 +260,7 @@ footer .logo img{height:90px}
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
+    <div><a class="logo" href="index.html"><img src="Asset%201horst.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
