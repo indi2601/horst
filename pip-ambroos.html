@@ -201,42 +201,32 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 .photo.gallery img:first-child,.photo.gallery figcaption{grid-column:1/-1}
 .photo.gallery img:not(:first-child){height:100%;aspect-ratio:2/3;object-fit:cover}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}.photo.gallery{gap:8px}}
+
+/* v2 */
+.h1{font-size:clamp(60px,12vw,220px)}
+.h2{font-size:clamp(56px,11vw,180px)}
+.detail .h1{font-size:clamp(56px,11vw,190px);overflow-wrap:anywhere}
+img.cell{height:auto;max-width:none}
+.logo img{height:46px;width:auto;-webkit-text-stroke:0}
+footer .logo img{height:90px}
+.slider{position:relative;max-width:1000px;margin-top:32px;z-index:2}
+.slides{overflow:hidden;border:3px solid var(--ink);border-radius:20px;background:var(--ink);aspect-ratio:3/2}
+.track{display:flex;height:100%;transition:transform .5s ease}
+.slider .track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;border:0;border-radius:0}
+.slider button{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--mint);color:var(--ink);font:400 30px/1 var(--head);cursor:pointer}
+.slider button:hover{background:var(--lime)}
+.slider .prev{left:14px}.slider .next{right:14px}
+.dots{display:flex;gap:10px;margin-top:14px}
+.dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
+.dots button[aria-current="true"]{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
 </style>
 </head>
 <body data-page="artist">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <path id="hA" d="M50 6 C43 6 41 18 38 23 C30 20 20 21 16 29 C12 37 25 40 25 47 C25 54 10 55 12 65 C14 75 28 70 32 75 C34 83 38 95 50 95"></path>
-    <path id="hB" d="M50 4 C44 4 44 14 41 20 C34 16 24 12 20 20 C16 28 28 31 30 37 C20 40 6 40 6 50 C6 60 20 60 30 63 C28 69 16 72 20 80 C24 88 34 84 41 80 C44 86 44 96 50 96"></path>
-    <path id="hC" d="M50 10 C40 10 36 22 30 26 C24 24 14 28 14 38 C14 46 22 48 22 54 C22 60 12 64 14 74 C16 84 30 80 36 82 C40 90 44 94 50 94"></path>
-    <symbol id="cellA" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.16) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-    <symbol id="cellB" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.28) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.14) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-    <symbol id="cellC" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.15) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-  </defs>
-</svg>
-
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst">Horst</a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -250,7 +240,7 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 
 </header>
 
-<main id="app"><section class="detail band-pink"><svg class="cell" viewBox="0 0 100 100" style="--cf:#C51378;--cs:#0C2A22;--cr:#0C2A22;width:min(420px,50vw);right:-90px;top:60px"><use href="#cellA"></use></svg><div class="wrap"><h1 class="h1">PiP &amp; Ambroos De Schepper (live)</h1>
+<main id="app"><section class="detail band-pink"><img class="cell" src="images/shape-2.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">PiP &amp; Ambroos De Schepper (live)</h1>
 <div class="text"><p>Ambroos De Schepper and Pepijn Gyssels became roommates when PiP first moved to Brussels in 2021, and for a while the two were exposed to each other’s musical approach and interests. One year later, after Ambroos had moved out again, he swung by to pick up some boxes and they decided to record something just for fun. Over the next 18 months, Ambroos would come round more often with his saxophone, a clarinet, some FX pedals or an unusual flute, and once they’d jammed for a bit he’d head off, leaving PiP to do what he pleased with the recordings. The result was the ‘Sans Loup’ EP, released last year on PiP’s ZitStill Records: a six-track collection that prioritises psychedelic textures and lingering atmospheres over formal tonality. Live, the duo works with a curious mixture of machines and real instruments, Ambroos’s saxophone bouncing off PiP’s electronics and field recordings. We are thrilled to host their unique live performance at this year’s Horst Festival!</p>
 </div>
 <iframe title="SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fpip_sound%2Fpip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125&amp;color=%23C51378&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe><a class="sc link" href="https://soundcloud.com/pip_sound/pip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125?utm_source=clipboard&amp;utm_campaign=wtshare&amp;utm_medium=widget&amp;utm_content=https%253A%252F%252Fsoundcloud.com%252Fpip_sound%252Fpip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125" target="_blank" rel="noopener">https://soundcloud.com/pip_sound/pip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125?utm_source=clipboard&amp;utm_campaign=wtshare&amp;utm_medium=widget&amp;utm_content=https%253A%252F%252Fsoundcloud.com%252Fpip_sound%252Fpip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125</a></div>
@@ -259,7 +249,7 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html">Horst</a></div>
+    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
