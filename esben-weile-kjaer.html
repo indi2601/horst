@@ -201,42 +201,32 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 .photo.gallery img:first-child,.photo.gallery figcaption{grid-column:1/-1}
 .photo.gallery img:not(:first-child){height:100%;aspect-ratio:2/3;object-fit:cover}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}.photo.gallery{gap:8px}}
+
+/* v2 */
+.h1{font-size:clamp(60px,12vw,220px)}
+.h2{font-size:clamp(56px,11vw,180px)}
+.detail .h1{font-size:clamp(56px,11vw,190px);overflow-wrap:anywhere}
+img.cell{height:auto;max-width:none}
+.logo img{height:46px;width:auto;-webkit-text-stroke:0}
+footer .logo img{height:90px}
+.slider{position:relative;max-width:1000px;margin-top:32px;z-index:2}
+.slides{overflow:hidden;border:3px solid var(--ink);border-radius:20px;background:var(--ink);aspect-ratio:3/2}
+.track{display:flex;height:100%;transition:transform .5s ease}
+.slider .track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;border:0;border-radius:0}
+.slider button{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--mint);color:var(--ink);font:400 30px/1 var(--head);cursor:pointer}
+.slider button:hover{background:var(--lime)}
+.slider .prev{left:14px}.slider .next{right:14px}
+.dots{display:flex;gap:10px;margin-top:14px}
+.dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
+.dots button[aria-current="true"]{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
 </style>
 </head>
 <body data-page="art">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <path id="hA" d="M50 6 C43 6 41 18 38 23 C30 20 20 21 16 29 C12 37 25 40 25 47 C25 54 10 55 12 65 C14 75 28 70 32 75 C34 83 38 95 50 95"></path>
-    <path id="hB" d="M50 4 C44 4 44 14 41 20 C34 16 24 12 20 20 C16 28 28 31 30 37 C20 40 6 40 6 50 C6 60 20 60 30 63 C28 69 16 72 20 80 C24 88 34 84 41 80 C44 86 44 96 50 96"></path>
-    <path id="hC" d="M50 10 C40 10 36 22 30 26 C24 24 14 28 14 38 C14 46 22 48 22 54 C22 60 12 64 14 74 C16 84 30 80 36 82 C40 90 44 94 50 94"></path>
-    <symbol id="cellA" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.16) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-    <symbol id="cellB" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.28) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.14) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-    <symbol id="cellC" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.15) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-  </defs>
-</svg>
-
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst">Horst</a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -250,8 +240,8 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 
 </header>
 
-<main id="app"><section class="detail band-pink"><svg class="cell" viewBox="0 0 100 100" style="--cf:#C51378;--cs:#0C2A22;--cr:#0C2A22;width:min(420px,50vw);right:-90px;top:60px"><use href="#cellC"></use></svg><div class="wrap"><h1 class="h1">Esben Weile Kjaer -Lions</h1>
-<figure class="photo gallery"><img src="6818c4f4de96a645bfdab7d3_Kopie%20van%20250501_horst_day3_Angelina_Nikolayeva-28.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c60a2c32f268852ea9c5_Kopie%20van%20Elias_Derboven_H25_01_26.jpeg" alt="Esben Weile Kjaer, Lions"><img src="6818c60b6ee6745f03bd05c6_Kopie%20van%20Elias_Derboven_H25_01_92.jpeg" alt="Esben Weile Kjaer, Lions"><img src="6818c6092c32f268852ea9b4_horst_thursday2nd-15.jpeg" alt="Esben Weile Kjaer, Lions"><figcaption>Esben Weile Kjaer, Lions</figcaption></figure>
+<main id="app"><section class="detail band-pink"><img class="cell" src="images/shape-4.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">Esben Weile Kjaer -Lions</h1>
+<figure class="photo slider"><div class="slides"><div class="track"><img src="images/lions-1.jpg" alt="Esben Weile Kjaer, Lions"><img src="images/lions-2.jpg" alt="Esben Weile Kjaer, Lions"><img src="images/lions-3.jpg" alt="Esben Weile Kjaer, Lions"><img src="images/lions-4.jpg" alt="Esben Weile Kjaer, Lions"></div></div><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><div class="dots"></div><figcaption>Esben Weile Kjaer, Lions</figcaption></figure>
 <div class="text"><p>With two monumental golden rats, Esben Weile Kjær brings an unexpected sense of wonder to Asiat Park, transforming the space into a place where symbolism and identity are turned upside down.</p>
 <p>The work explores hierarchy and materiality. Unlike traditional monuments made of marble or silver, these sculptures are created from gold fabric and filled with air. They are glamorous and temporary, like a party, like makeup, like power itself.</p>
 <p>Lions have historically  stood for power and authority, appearing on imperial emblems and statues in front of wealthy homes and on coins. Here, two rats take center stage as a queer symbol, stepping into the role of lions. Like queer communities, rats have existed on the fringes of society yet remain adaptable and resilient. Their association with transformation and fluidity reflects how queer identities challenge and reshape traditional norms.</p>
@@ -265,7 +255,7 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html">Horst</a></div>
+    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
@@ -302,5 +292,17 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
   </div>
 
 </footer>
+<script>
+(function(){var s=document.querySelector(".slider");if(!s)return;
+var t=s.querySelector(".track"),n=t.children.length,i=0,d=s.querySelector(".dots"),x0=null,tm;
+for(var k=0;k<n;k++){(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Photo "+(k+1));b.onclick=function(){go(k)};d.appendChild(b)})(k)}
+function go(k){i=(k+n)%n;t.style.transform="translateX(-"+i*100+"%)";[].forEach.call(d.children,function(b,j){b.setAttribute("aria-current",j===i)})}
+s.querySelector(".prev").onclick=function(){go(i-1)};s.querySelector(".next").onclick=function(){go(i+1)};
+s.addEventListener("touchstart",function(e){x0=e.touches[0].clientX});
+s.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+function play(){if(!matchMedia("(prefers-reduced-motion:reduce)").matches)tm=setInterval(function(){go(i+1)},5000)}
+s.onmouseenter=s.onfocusin=function(){clearInterval(tm)};s.onmouseleave=s.onfocusout=function(){clearInterval(tm);play()};
+go(0);play();})();
+</script>
 </body>
 </html>
