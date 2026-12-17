@@ -201,42 +201,32 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 .photo.gallery img:first-child,.photo.gallery figcaption{grid-column:1/-1}
 .photo.gallery img:not(:first-child){height:100%;aspect-ratio:2/3;object-fit:cover}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}.photo.gallery{gap:8px}}
+
+/* v2 */
+.h1{font-size:clamp(60px,12vw,220px)}
+.h2{font-size:clamp(56px,11vw,180px)}
+.detail .h1{font-size:clamp(56px,11vw,190px);overflow-wrap:anywhere}
+img.cell{height:auto;max-width:none}
+.logo img{height:46px;width:auto;-webkit-text-stroke:0}
+footer .logo img{height:90px}
+.slider{position:relative;max-width:1000px;margin-top:32px;z-index:2}
+.slides{overflow:hidden;border:3px solid var(--ink);border-radius:20px;background:var(--ink);aspect-ratio:3/2}
+.track{display:flex;height:100%;transition:transform .5s ease}
+.slider .track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;border:0;border-radius:0}
+.slider button{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--mint);color:var(--ink);font:400 30px/1 var(--head);cursor:pointer}
+.slider button:hover{background:var(--lime)}
+.slider .prev{left:14px}.slider .next{right:14px}
+.dots{display:flex;gap:10px;margin-top:14px}
+.dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
+.dots button[aria-current="true"]{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
 </style>
 </head>
 <body data-page="home">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <path id="hA" d="M50 6 C43 6 41 18 38 23 C30 20 20 21 16 29 C12 37 25 40 25 47 C25 54 10 55 12 65 C14 75 28 70 32 75 C34 83 38 95 50 95"></path>
-    <path id="hB" d="M50 4 C44 4 44 14 41 20 C34 16 24 12 20 20 C16 28 28 31 30 37 C20 40 6 40 6 50 C6 60 20 60 30 63 C28 69 16 72 20 80 C24 88 34 84 41 80 C44 86 44 96 50 96"></path>
-    <path id="hC" d="M50 10 C40 10 36 22 30 26 C24 24 14 28 14 38 C14 46 22 48 22 54 C22 60 12 64 14 74 C16 84 30 80 36 82 C40 90 44 94 50 94"></path>
-    <symbol id="cellA" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.16) translate(-50 -50)"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hA"></use><use href="#hA" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-    <symbol id="cellB" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.28) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.14) translate(-50 -50)"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hB"></use><use href="#hB" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-    <symbol id="cellC" viewBox="0 0 100 100" overflow="visible">
-      <g fill="none" stroke="var(--cr,#C51378)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="translate(50 50) scale(1.3) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-        <g transform="translate(50 50) scale(1.15) translate(-50 -50)"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-      </g>
-      <g fill="var(--cf,#C51378)" stroke="var(--cs,#0C2A22)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#hC"></use><use href="#hC" transform="translate(100 0) scale(-1 1)"></use></g>
-    </symbol>
-  </defs>
-</svg>
-
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst">Horst</a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -252,9 +242,9 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 
 <main id="app">
   <section class="hero band-dark">
-    <svg class="cell c1" viewBox="0 0 100 100" style="--cf:#C51378;--cs:#0C2A22;--cr:#C971A6"><use href="#cellA"></use></svg>
-    <svg class="cell c2" viewBox="0 0 100 100" style="--cf:#CED429;--cs:#0C2A22;--cr:#62A96F"><use href="#cellB"></use></svg>
-    <svg class="cell c3" viewBox="0 0 100 100" style="--cf:#62A96F;--cs:#0C2A22;--cr:#0C2A22"><use href="#cellC"></use></svg>
+    <img class="cell c1" src="images/shape-2.png" alt="">
+    <img class="cell c2" src="images/shape-8.png" alt="">
+    <img class="cell c3" src="images/shape-5.png" alt="">
     <div class="wrap">
       <h1 class="h1">Horst<br>Arts and Music Festival</h1>
 
@@ -286,7 +276,7 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
   </section>
 
 
-  <img class="band-photo" src="69792da7f699868357cfd57a_7.%20Moon%20Ra%20%C2%A9%20Kristina%20Railaite%20Large.jpeg" alt="Crowd at the Moon Ra stage">
+  <img class="band-photo" src="images/moon-ra.jpg" alt="Crowd at the Moon Ra stage">
 
   <section class="band-dark">
     <div class="wrap">
@@ -572,7 +562,7 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
   </section>
 
 
-  <img class="band-photo" src="69792d825c8539cbae84a290_Kopie%20van%20250501%20-%20HORST%20-%20DAY%2001%20-%20ILLIASTEIRLINCK%20-%209593.jpeg" alt="Performance surrounded by an audience">
+  <img class="band-photo" src="images/performance.jpg" alt="Performance surrounded by an audience">
 
   <section class="band-dark">
     <div class="wrap">
@@ -608,7 +598,7 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
   </section>
 
 
-  <img class="band-photo" src="697926b88f08d8ef62a432e1_1.%20Dark%20Skies%20%C2%A9%20Jeroen%20Verrecht%20Large.jpeg" alt="Dark Skies stage">
+  <img class="band-photo" src="images/dark-skies.jpg" alt="Dark Skies stage">
 
   <section class="band-dark">
     <div class="wrap wide">
@@ -809,7 +799,7 @@ body[data-page="about"] header .logo,body[data-page="artist"] header .logo,body[
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html">Horst</a></div>
+    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
