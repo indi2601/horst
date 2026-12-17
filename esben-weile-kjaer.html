@@ -220,13 +220,23 @@ footer .logo img{height:90px}
 .dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
 .dots button[aria-current="true"]{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
+
+/* v3: no rounded corners, photo frames */
+*,*::before,*::after{border-radius:0!important}
+.photo img,.about-photos img,.slides,.photo .ph{border:3pt solid var(--ink);outline:3pt solid var(--ink);outline-offset:8px}
+.about-photos{gap:36px}
+.photo{margin-bottom:12px}
+.slider .track img{border:0;outline:0}
+.band-wrap{background:var(--ink);padding:64px 0}
+.band-photo{width:min(1560px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px);border:3pt solid var(--mint);outline:3pt solid var(--mint);outline-offset:8px}
+.about-grid{padding:0 8px}
 </style>
 </head>
 <body data-page="art">
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -240,8 +250,8 @@ footer .logo img{height:90px}
 
 </header>
 
-<main id="app"><section class="detail band-pink"><img class="cell" src="images/shape-4.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">Esben Weile Kjaer -Lions</h1>
-<figure class="photo slider"><div class="slides"><div class="track"><img src="images/lions-1.jpg" alt="Esben Weile Kjaer, Lions"><img src="images/lions-2.jpg" alt="Esben Weile Kjaer, Lions"><img src="images/lions-3.jpg" alt="Esben Weile Kjaer, Lions"><img src="images/lions-4.jpg" alt="Esben Weile Kjaer, Lions"></div></div><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><div class="dots"></div><figcaption>Esben Weile Kjaer, Lions</figcaption></figure>
+<main id="app"><section class="detail band-pink"><img class="cell" src="Asset%204horst.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">Esben Weile Kjaer -Lions</h1>
+<figure class="photo slider"><div class="slides"><div class="track"><img src="6818c4f4de96a645bfdab7d3_Kopie%20van%20250501_horst_day3_Angelina_Nikolayeva-28%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c60a2c32f268852ea9c5_Kopie%20van%20Elias_Derboven_H25_01_26%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c60b6ee6745f03bd05c6_Kopie%20van%20Elias_Derboven_H25_01_92%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c6092c32f268852ea9b4_horst_thursday2nd-15%20copygm.jpg" alt="Esben Weile Kjaer, Lions"></div></div><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><div class="dots"></div><figcaption>Esben Weile Kjaer, Lions</figcaption></figure>
 <div class="text"><p>With two monumental golden rats, Esben Weile Kjær brings an unexpected sense of wonder to Asiat Park, transforming the space into a place where symbolism and identity are turned upside down.</p>
 <p>The work explores hierarchy and materiality. Unlike traditional monuments made of marble or silver, these sculptures are created from gold fabric and filled with air. They are glamorous and temporary, like a party, like makeup, like power itself.</p>
 <p>Lions have historically  stood for power and authority, appearing on imperial emblems and statues in front of wealthy homes and on coins. Here, two rats take center stage as a queer symbol, stepping into the role of lions. Like queer communities, rats have existed on the fringes of society yet remain adaptable and resilient. Their association with transformation and fluidity reflects how queer identities challenge and reshape traditional norms.</p>
@@ -255,7 +265,7 @@ footer .logo img{height:90px}
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
+    <div><a class="logo" href="index.html"><img src="Asset%201horst.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
