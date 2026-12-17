@@ -220,13 +220,23 @@ footer .logo img{height:90px}
 .dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
 .dots button[aria-current="true"]{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
+
+/* v3: no rounded corners, photo frames */
+*,*::before,*::after{border-radius:0!important}
+.photo img,.about-photos img,.slides,.photo .ph{border:3pt solid var(--ink);outline:3pt solid var(--ink);outline-offset:8px}
+.about-photos{gap:36px}
+.photo{margin-bottom:12px}
+.slider .track img{border:0;outline:0}
+.band-wrap{background:var(--ink);padding:64px 0}
+.band-photo{width:min(1560px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px);border:3pt solid var(--mint);outline:3pt solid var(--mint);outline-offset:8px}
+.about-grid{padding:0 8px}
 </style>
 </head>
 <body data-page="home">
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -242,9 +252,9 @@ footer .logo img{height:90px}
 
 <main id="app">
   <section class="hero band-dark">
-    <img class="cell c1" src="images/shape-2.png" alt="">
-    <img class="cell c2" src="images/shape-8.png" alt="">
-    <img class="cell c3" src="images/shape-5.png" alt="">
+    <img class="cell c1" src="Asset%202horst.png" alt="">
+    <img class="cell c2" src="Asset%208horst.png" alt="">
+    <img class="cell c3" src="Asset%205horst.png" alt="">
     <div class="wrap">
       <h1 class="h1">Horst<br>Arts and Music Festival</h1>
 
@@ -276,7 +286,7 @@ footer .logo img{height:90px}
   </section>
 
 
-  <img class="band-photo" src="images/moon-ra.jpg" alt="Crowd at the Moon Ra stage">
+  <div class="band-wrap"><img class="band-photo" src="69792da7f699868357cfd57a_7.%20Moon%20Ra%20%C2%A9%20Kristina%20Railaite%20Large%20copygm.jpg" alt="Crowd at the Moon Ra stage"></div>
 
   <section class="band-dark">
     <div class="wrap">
@@ -562,7 +572,7 @@ footer .logo img{height:90px}
   </section>
 
 
-  <img class="band-photo" src="images/performance.jpg" alt="Performance surrounded by an audience">
+  <div class="band-wrap"><img class="band-photo" src="69792d825c8539cbae84a290_Kopie%20van%20250501%20-%20HORST%20-%20DAY%2001%20-%20ILLIASTEIRLINCK%20-%209593%20copygm.jpg" alt="Performance surrounded by an audience"></div>
 
   <section class="band-dark">
     <div class="wrap">
@@ -598,7 +608,7 @@ footer .logo img{height:90px}
   </section>
 
 
-  <img class="band-photo" src="images/dark-skies.jpg" alt="Dark Skies stage">
+  <div class="band-wrap"><img class="band-photo" src="697926b88f08d8ef62a432e1_1.%20Dark%20Skies%20%C2%A9%20Jeroen%20Verrecht%20Large%20copygm.jpg" alt="Dark Skies stage"></div>
 
   <section class="band-dark">
     <div class="wrap wide">
@@ -799,7 +809,7 @@ footer .logo img{height:90px}
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
+    <div><a class="logo" href="index.html"><img src="Asset%201horst.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
