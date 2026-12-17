@@ -220,13 +220,23 @@ footer .logo img{height:90px}
 .dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
 .dots button[aria-current="true"]{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
+
+/* v3: no rounded corners, photo frames */
+*,*::before,*::after{border-radius:0!important}
+.photo img,.about-photos img,.slides,.photo .ph{border:3pt solid var(--ink);outline:3pt solid var(--ink);outline-offset:8px}
+.about-photos{gap:36px}
+.photo{margin-bottom:12px}
+.slider .track img{border:0;outline:0}
+.band-wrap{background:var(--ink);padding:64px 0}
+.band-photo{width:min(1560px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px);border:3pt solid var(--mint);outline:3pt solid var(--mint);outline-offset:8px}
+.about-grid{padding:0 8px}
 </style>
 </head>
 <body data-page="faq">
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -242,7 +252,7 @@ footer .logo img{height:90px}
 
 <main id="app">
   <section class="detail band-mint">
-    <img class="cell" src="images/shape-6.png" alt="" style="width:min(380px,46vw);right:-90px;top:30px">
+    <img class="cell" src="Asset%206horst.png" alt="" style="width:min(380px,46vw);right:-90px;top:30px">
     <div class="wrap">
       <h1 class="h1" style="margin-bottom:56px">FAQ</h1>
 
@@ -495,7 +505,7 @@ footer .logo img{height:90px}
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
+    <div><a class="logo" href="index.html"><img src="Asset%201horst.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
