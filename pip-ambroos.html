@@ -220,13 +220,23 @@ footer .logo img{height:90px}
 .dots button{position:static;transform:none;width:16px;height:16px;border:3px solid var(--ink);background:transparent;padding:0}
 .dots button[aria-current="true"]{background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
+
+/* v3: no rounded corners, photo frames */
+*,*::before,*::after{border-radius:0!important}
+.photo img,.about-photos img,.slides,.photo .ph{border:3pt solid var(--ink);outline:3pt solid var(--ink);outline-offset:8px}
+.about-photos{gap:36px}
+.photo{margin-bottom:12px}
+.slider .track img{border:0;outline:0}
+.band-wrap{background:var(--ink);padding:64px 0}
+.band-photo{width:min(1560px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px);border:3pt solid var(--mint);outline:3pt solid var(--mint);outline-offset:8px}
+.about-grid{padding:0 8px}
 </style>
 </head>
 <body data-page="artist">
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Horst"><img src="images/logo.png" alt="Horst"></a>
+    <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="about.html" data-nav="about">About</a></li>
@@ -240,7 +250,7 @@ footer .logo img{height:90px}
 
 </header>
 
-<main id="app"><section class="detail band-pink"><img class="cell" src="images/shape-2.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">PiP &amp; Ambroos De Schepper (live)</h1>
+<main id="app"><section class="detail band-pink"><img class="cell" src="Asset%202horst.png" alt="" style="width:min(420px,50vw);right:-90px;top:60px"><div class="wrap"><h1 class="h1">PiP &amp; Ambroos De Schepper (live)</h1>
 <div class="text"><p>Ambroos De Schepper and Pepijn Gyssels became roommates when PiP first moved to Brussels in 2021, and for a while the two were exposed to each other’s musical approach and interests. One year later, after Ambroos had moved out again, he swung by to pick up some boxes and they decided to record something just for fun. Over the next 18 months, Ambroos would come round more often with his saxophone, a clarinet, some FX pedals or an unusual flute, and once they’d jammed for a bit he’d head off, leaving PiP to do what he pleased with the recordings. The result was the ‘Sans Loup’ EP, released last year on PiP’s ZitStill Records: a six-track collection that prioritises psychedelic textures and lingering atmospheres over formal tonality. Live, the duo works with a curious mixture of machines and real instruments, Ambroos’s saxophone bouncing off PiP’s electronics and field recordings. We are thrilled to host their unique live performance at this year’s Horst Festival!</p>
 </div>
 <iframe title="SoundCloud" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fpip_sound%2Fpip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125&amp;color=%23C51378&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe><a class="sc link" href="https://soundcloud.com/pip_sound/pip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125?utm_source=clipboard&amp;utm_campaign=wtshare&amp;utm_medium=widget&amp;utm_content=https%253A%252F%252Fsoundcloud.com%252Fpip_sound%252Fpip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125" target="_blank" rel="noopener">https://soundcloud.com/pip_sound/pip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125?utm_source=clipboard&amp;utm_campaign=wtshare&amp;utm_medium=widget&amp;utm_content=https%253A%252F%252Fsoundcloud.com%252Fpip_sound%252Fpip-feat-ambroos-de-schepper-lesprit-de-lescalier-20241125</a></div>
@@ -249,7 +259,7 @@ footer .logo img{height:90px}
 
 <footer>
   <div class="wrap foot">
-    <div><a class="logo" href="index.html"><img src="images/logo.png" alt="Horst"></a></div>
+    <div><a class="logo" href="index.html"><img src="Asset%201horst.png" alt="Horst"></a></div>
 
     <ul>
       <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
