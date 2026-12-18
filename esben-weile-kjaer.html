@@ -55,13 +55,13 @@ nav a.on{color:var(--link)}
 .hero{min-height:calc(100vh - 100px);display:flex;align-items:center;padding:72px 0 96px;
   background:linear-gradient(rgba(12,42,34,.45),rgba(12,42,34,.88)),var(--hero) center/cover no-repeat}
 .hero .h1{-webkit-text-stroke:0;display:flex;flex-direction:column;gap:18px;color:var(--lime)}
-.hero-logo{width:min(1000px,88vw);height:auto}
+.hero-logo{width:min(560px,68vw);height:auto}
 .hero .h1 span{font-size:clamp(40px,7.4vw,130px);color:var(--mint);line-height:1}
 .hero .date{font-family:var(--head);font-size:clamp(34px,5.5vw,92px);color:var(--lime);margin-top:28px;line-height:1}
 
 /* marquee */
-.marquee{overflow:hidden;background:var(--lime);color:var(--ink);border-block:2pt solid var(--ink);padding:14px 0;transform:rotate(-1.2deg);margin:-14px -20px;position:relative;z-index:5}
-.marquee.m2{background:var(--magenta);color:var(--mint);transform:rotate(1.2deg)}
+.marquee{overflow:hidden;background:var(--lime);color:var(--ink);border-block:2pt solid var(--ink);padding:14px 0;position:relative;z-index:5}
+.marquee.m2{background:var(--magenta);color:var(--mint)}
 .mqtrack{display:flex;width:max-content;animation:mq 34s linear infinite}
 .m2 .mqtrack{animation-direction:reverse;animation-duration:40s}
 .mq{display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap}
@@ -89,8 +89,8 @@ nav a.on{color:var(--link)}
 .lineup li{display:inline-flex;align-items:center}
 .lineup li:not(:last-child)::after{content:"•";margin-left:16px;color:var(--pink)}
 .lineup span{display:inline-block;padding:2px 0}
-.lineup a{display:inline-block;padding:2px 0;color:var(--link);font-weight:800;font-style:italic}
-.lineup a:hover,.lineup a:focus{color:var(--hover)}
+.lineup a{display:inline-block;padding:2px 0}
+.lineup a:hover,.lineup a:focus{color:var(--pink)}
 .day{margin-bottom:44px}
 .day .h3{margin-bottom:16px}
 .arts-intro{max-width:70ch;margin:28px 0 40px;font-size:20px}
@@ -98,23 +98,21 @@ nav a.on{color:var(--link)}
 /* timetable */
 .tt-head{margin-bottom:36px}
 .tt-scroll{overflow:visible}
-.tt-grid{display:grid;grid-template-columns:42px repeat(9,minmax(0,1fr));column-gap:6px}
-.tt-stagehead{border:2pt solid var(--line);padding:10px 8px 12px;margin-bottom:10px;min-height:118px}
+.tt-grid{display:grid;grid-template-columns:40px repeat(9,minmax(0,1fr));column-gap:4px}
+.tt-stagehead{border:2pt solid var(--mint);padding:10px 8px 12px;margin-bottom:6px;min-height:112px}
 .tt-stagehead h3{font-family:var(--head);font-weight:400;font-size:clamp(17px,1.6vw,24px);line-height:1.05;color:var(--lime);margin-bottom:6px;overflow-wrap:anywhere}
-.tt-stagehead span{display:block;font-size:10.5px;line-height:1.3;font-style:italic;font-weight:300}
-.tt-col{position:relative;background-image:repeating-linear-gradient(to bottom,rgba(230,240,232,.35) 0 2px,transparent 2px var(--h));border:2px solid rgba(230,240,232,.35);border-top:0}
+.tt-stagehead span{display:block;font-size:10.5px;line-height:1.3;font-style:normal;font-weight:400}
+.tt-col{position:relative;background-image:repeating-linear-gradient(to bottom,#4B6A60 0 2px,transparent 2px var(--h));border:2px solid #4B6A60;border-top:0}
 .tt-axis{border:0;background:none!important}
 .tt-axis b{position:absolute;right:4px;transform:translateY(-50%);font-family:var(--head);font-weight:400;font-size:14px;color:var(--mint)}
 .tt-axis b.first{transform:none}
-.blk{position:absolute;left:2px;right:2px;border:2pt solid var(--ink);padding:5px 6px;overflow:hidden;font-size:12px;line-height:1.15;font-weight:700;color:var(--ink)}
-.blk time{display:block;font-family:var(--body);font-weight:300;font-style:italic;font-size:10.5px;margin-bottom:2px;white-space:nowrap}
+.blk{position:absolute;left:0;right:0;border:2pt solid var(--ink);padding:5px 6px;overflow:hidden;font-size:12px;line-height:1.15;font-weight:700;color:var(--ink)}
+.blk time{display:block;font-weight:400;font-style:normal;font-size:10.5px;margin-bottom:2px;white-space:nowrap}
 .blk.short{padding:0 5px;font-size:9.5px;line-height:1.05;overflow:visible}
-.blk.short time{display:inline;margin-right:5px;font-size:10px}
+.blk.short time{display:inline;margin-right:5px;font-size:9.5px}
 .blk.k0{background:var(--lime)}.blk.k1{background:var(--green)}.blk.k2{background:var(--pink)}.blk.k3{background:var(--magenta);color:var(--mint)}
-.blk a{font-weight:800;font-style:italic;color:var(--magenta)}
-.blk.k3 a{color:var(--lime)}
-.blk a:hover{color:var(--mint)}
-.blk.k3 a:hover{color:var(--ink)}
+.blk a:hover{color:var(--magenta)}
+.blk.k1 a:hover,.blk.k3 a:hover{color:var(--pink)}
 @media (max-width:1100px){.tt-scroll{overflow-x:auto}.tt-grid{min-width:1100px}}
 
 /* info / practical / faq */
@@ -131,8 +129,8 @@ details[open]>summary::after{content:"–"}
 summary:hover{color:var(--hover)}
 details .body{padding:0 0 28px;max-width:72ch}
 details .body p{margin-bottom:1em}
-.btn{display:inline-block;font-family:var(--head);font-size:clamp(24px,2.6vw,34px);color:var(--link);border:2pt solid var(--link);padding:10px 26px;margin-top:6px}
-.btn:hover{color:var(--hover);border-color:var(--hover)}
+.btn{display:inline-block;font-family:var(--head);font-size:clamp(24px,2.6vw,34px);background:var(--magenta);color:var(--mint);border:2pt solid var(--ink);padding:12px 30px;margin-top:6px}
+.btn:hover{color:var(--lime)}
 .link{color:var(--link);font-weight:700}
 .link:hover{color:var(--hover)}
 
@@ -175,6 +173,7 @@ footer a:hover{color:var(--pink)}
   section{padding:70px 0}
   nav ul{gap:18px}
   .band-photo{width:calc(100% - 48px)}
+  .deco:nth-of-type(n+4){display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.float,.mqtrack,.track{animation:none;transition:none}}
 </style>
@@ -197,8 +196,8 @@ footer a:hover{color:var(--pink)}
 
 </header>
 
-<main id="app"><section class="detail band-pink"><img class="deco spin" src="Asset%204horst.png" alt="" style="right:-6%;top:6%;width:clamp(80px,26vw,560px)"><img class="deco float" src="Asset%208horst.png" alt="" style="left:-6%;bottom:2%;width:clamp(80px,16vw,560px)"><img class="deco spin rev" src="Asset%203horst.png" alt="" style="right:6%;bottom:-6%;width:clamp(80px,14vw,560px)"><img class="deco float" src="Asset%205horst.png" alt="" style="left:40%;top:-5%;width:clamp(80px,10vw,560px)"><img class="deco spin" src="Asset%206horst.png" alt="" style="right:30%;top:40%;width:clamp(80px,12vw,560px)"><div class="wrap"><h1 class="h1">Esben Weile Kjaer -Lions</h1>
-<figure class="photo slider"><div class="slides"><div class="track"><img src="6818c4f4de96a645bfdab7d3_Kopie%20van%20250501_horst_day3_Angelina_Nikolayeva-28%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c60a2c32f268852ea9c5_Kopie%20van%20Elias_Derboven_H25_01_26%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c60b6ee6745f03bd05c6_Kopie%20van%20Elias_Derboven_H25_01_92%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c6092c32f268852ea9b4_horst_thursday2nd-15%20copygm.jpg" alt="Esben Weile Kjaer, Lions"></div></div><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><div class="dots"></div><figcaption>Esben Weile Kjaer, Lions</figcaption></figure>
+<main id="app"><section class="detail band-pink"><img class="deco spin" src="Asset%204horst.png" alt="" style="right:calc(1% + 7.5vw);top:calc(3% + 7.5vw);width:clamp(56px,22vw,520px)"><img class="deco float" src="Asset%208horst.png" alt="" style="left:calc(1% + 1.7vw + 22px);bottom:calc(2% + 1.7vw + 22px);width:clamp(56px,14vw,520px)"><img class="deco spin rev" src="Asset%203horst.png" alt="" style="right:calc(6% + 4.1vw);bottom:calc(2% + 4.1vw);width:clamp(56px,12vw,520px)"><img class="deco float" src="Asset%205horst.png" alt="" style="left:calc(40% + 1.1vw + 22px);top:calc(1% + 1.1vw + 22px);width:clamp(56px,9vw,520px)"><img class="deco spin" src="Asset%206horst.png" alt="" style="right:calc(30% + 3.4vw);top:calc(45% + 3.4vw);width:clamp(56px,10vw,520px)"><div class="wrap"><h1 class="h1">Esben Weile Kjaer -Lions</h1>
+
 <div class="text"><p>With two monumental golden rats, Esben Weile Kjær brings an unexpected sense of wonder to Asiat Park, transforming the space into a place where symbolism and identity are turned upside down.</p>
 <p>The work explores hierarchy and materiality. Unlike traditional monuments made of marble or silver, these sculptures are created from gold fabric and filled with air. They are glamorous and temporary, like a party, like makeup, like power itself.</p>
 <p>Lions have historically  stood for power and authority, appearing on imperial emblems and statues in front of wealthy homes and on coins. Here, two rats take center stage as a queer symbol, stepping into the role of lions. Like queer communities, rats have existed on the fringes of society yet remain adaptable and resilient. Their association with transformation and fluidity reflects how queer identities challenge and reshape traditional norms.</p>
@@ -206,7 +205,7 @@ footer a:hover{color:var(--pink)}
 <p>Esben Weile Kjær (1992°, Aarhus, DK) graduated from the Royal Danish Academy of Fine Arts in 2022. In his performances, installations and sculptures, he examines identity among his own generation and explores the role of popular culture and technology in determining our experience of community and freedom. Esben Weile Kjær has had several solo shows, including at Kunstforeningen GL STRAND and at Copenhagen Contemporary, and has shown his works internationally at Museum Tinguely in Basel, Centre Pompidou in Paris, Mumok in Vienna and Berghain in Berlin.</p>
 <p>In 2023 Esben Weile Kjær had an exhibition with the title BUTTERFLY! At Arken – Museum of Modern Art in Denmark where he went in dialogue with the museum's permanent collection. In 2022, he received the Carl Nielsen and Anne Marie Carl-Nielsen Foundation’s talent award and in 2023 the Aage &amp; Ylva Nimbs Foundation Grant of honor. Esben Weile Kjærs biggest solo exhibition Solar System is on view now at Kunsten - Museum of Modern Art.</p>
 </div>
-</div>
+<figure class="photo slider"><div class="slides"><div class="track"><img src="6818c4f4de96a645bfdab7d3_Kopie%20van%20250501_horst_day3_Angelina_Nikolayeva-28%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c60a2c32f268852ea9c5_Kopie%20van%20Elias_Derboven_H25_01_26%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c60b6ee6745f03bd05c6_Kopie%20van%20Elias_Derboven_H25_01_92%20copygm.jpg" alt="Esben Weile Kjaer, Lions"><img src="6818c6092c32f268852ea9b4_horst_thursday2nd-15%20copygm.jpg" alt="Esben Weile Kjaer, Lions"></div></div><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><div class="dots"></div><figcaption>Esben Weile Kjaer, Lions</figcaption></figure></div>
 </section>
 </main>
 
