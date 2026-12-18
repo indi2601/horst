@@ -55,13 +55,13 @@ nav a.on{color:var(--link)}
 .hero{min-height:calc(100vh - 100px);display:flex;align-items:center;padding:72px 0 96px;
   background:linear-gradient(rgba(12,42,34,.45),rgba(12,42,34,.88)),var(--hero) center/cover no-repeat}
 .hero .h1{-webkit-text-stroke:0;display:flex;flex-direction:column;gap:18px;color:var(--lime)}
-.hero-logo{width:min(1000px,88vw);height:auto}
+.hero-logo{width:min(560px,68vw);height:auto}
 .hero .h1 span{font-size:clamp(40px,7.4vw,130px);color:var(--mint);line-height:1}
 .hero .date{font-family:var(--head);font-size:clamp(34px,5.5vw,92px);color:var(--lime);margin-top:28px;line-height:1}
 
 /* marquee */
-.marquee{overflow:hidden;background:var(--lime);color:var(--ink);border-block:2pt solid var(--ink);padding:14px 0;transform:rotate(-1.2deg);margin:-14px -20px;position:relative;z-index:5}
-.marquee.m2{background:var(--magenta);color:var(--mint);transform:rotate(1.2deg)}
+.marquee{overflow:hidden;background:var(--lime);color:var(--ink);border-block:2pt solid var(--ink);padding:14px 0;position:relative;z-index:5}
+.marquee.m2{background:var(--magenta);color:var(--mint)}
 .mqtrack{display:flex;width:max-content;animation:mq 34s linear infinite}
 .m2 .mqtrack{animation-direction:reverse;animation-duration:40s}
 .mq{display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap}
@@ -89,8 +89,8 @@ nav a.on{color:var(--link)}
 .lineup li{display:inline-flex;align-items:center}
 .lineup li:not(:last-child)::after{content:"•";margin-left:16px;color:var(--pink)}
 .lineup span{display:inline-block;padding:2px 0}
-.lineup a{display:inline-block;padding:2px 0;color:var(--link);font-weight:800;font-style:italic}
-.lineup a:hover,.lineup a:focus{color:var(--hover)}
+.lineup a{display:inline-block;padding:2px 0}
+.lineup a:hover,.lineup a:focus{color:var(--pink)}
 .day{margin-bottom:44px}
 .day .h3{margin-bottom:16px}
 .arts-intro{max-width:70ch;margin:28px 0 40px;font-size:20px}
@@ -98,23 +98,21 @@ nav a.on{color:var(--link)}
 /* timetable */
 .tt-head{margin-bottom:36px}
 .tt-scroll{overflow:visible}
-.tt-grid{display:grid;grid-template-columns:42px repeat(9,minmax(0,1fr));column-gap:6px}
-.tt-stagehead{border:2pt solid var(--line);padding:10px 8px 12px;margin-bottom:10px;min-height:118px}
+.tt-grid{display:grid;grid-template-columns:40px repeat(9,minmax(0,1fr));column-gap:4px}
+.tt-stagehead{border:2pt solid var(--mint);padding:10px 8px 12px;margin-bottom:6px;min-height:112px}
 .tt-stagehead h3{font-family:var(--head);font-weight:400;font-size:clamp(17px,1.6vw,24px);line-height:1.05;color:var(--lime);margin-bottom:6px;overflow-wrap:anywhere}
-.tt-stagehead span{display:block;font-size:10.5px;line-height:1.3;font-style:italic;font-weight:300}
-.tt-col{position:relative;background-image:repeating-linear-gradient(to bottom,rgba(230,240,232,.35) 0 2px,transparent 2px var(--h));border:2px solid rgba(230,240,232,.35);border-top:0}
+.tt-stagehead span{display:block;font-size:10.5px;line-height:1.3;font-style:normal;font-weight:400}
+.tt-col{position:relative;background-image:repeating-linear-gradient(to bottom,#4B6A60 0 2px,transparent 2px var(--h));border:2px solid #4B6A60;border-top:0}
 .tt-axis{border:0;background:none!important}
 .tt-axis b{position:absolute;right:4px;transform:translateY(-50%);font-family:var(--head);font-weight:400;font-size:14px;color:var(--mint)}
 .tt-axis b.first{transform:none}
-.blk{position:absolute;left:2px;right:2px;border:2pt solid var(--ink);padding:5px 6px;overflow:hidden;font-size:12px;line-height:1.15;font-weight:700;color:var(--ink)}
-.blk time{display:block;font-family:var(--body);font-weight:300;font-style:italic;font-size:10.5px;margin-bottom:2px;white-space:nowrap}
+.blk{position:absolute;left:0;right:0;border:2pt solid var(--ink);padding:5px 6px;overflow:hidden;font-size:12px;line-height:1.15;font-weight:700;color:var(--ink)}
+.blk time{display:block;font-weight:400;font-style:normal;font-size:10.5px;margin-bottom:2px;white-space:nowrap}
 .blk.short{padding:0 5px;font-size:9.5px;line-height:1.05;overflow:visible}
-.blk.short time{display:inline;margin-right:5px;font-size:10px}
+.blk.short time{display:inline;margin-right:5px;font-size:9.5px}
 .blk.k0{background:var(--lime)}.blk.k1{background:var(--green)}.blk.k2{background:var(--pink)}.blk.k3{background:var(--magenta);color:var(--mint)}
-.blk a{font-weight:800;font-style:italic;color:var(--magenta)}
-.blk.k3 a{color:var(--lime)}
-.blk a:hover{color:var(--mint)}
-.blk.k3 a:hover{color:var(--ink)}
+.blk a:hover{color:var(--magenta)}
+.blk.k1 a:hover,.blk.k3 a:hover{color:var(--pink)}
 @media (max-width:1100px){.tt-scroll{overflow-x:auto}.tt-grid{min-width:1100px}}
 
 /* info / practical / faq */
@@ -131,8 +129,8 @@ details[open]>summary::after{content:"–"}
 summary:hover{color:var(--hover)}
 details .body{padding:0 0 28px;max-width:72ch}
 details .body p{margin-bottom:1em}
-.btn{display:inline-block;font-family:var(--head);font-size:clamp(24px,2.6vw,34px);color:var(--link);border:2pt solid var(--link);padding:10px 26px;margin-top:6px}
-.btn:hover{color:var(--hover);border-color:var(--hover)}
+.btn{display:inline-block;font-family:var(--head);font-size:clamp(24px,2.6vw,34px);background:var(--magenta);color:var(--mint);border:2pt solid var(--ink);padding:12px 30px;margin-top:6px}
+.btn:hover{color:var(--lime)}
 .link{color:var(--link);font-weight:700}
 .link:hover{color:var(--hover)}
 
@@ -175,6 +173,7 @@ footer a:hover{color:var(--pink)}
   section{padding:70px 0}
   nav ul{gap:18px}
   .band-photo{width:calc(100% - 48px)}
+  .deco:nth-of-type(n+4){display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.float,.mqtrack,.track{animation:none;transition:none}}
 </style>
@@ -198,7 +197,7 @@ footer a:hover{color:var(--pink)}
 </header>
 
 <main id="app">
-  <section class="hero band-dark" style="--hero:url('697926b88f08d8ef62a432e1_1.%20Dark%20Skies%20%C2%A9%20Jeroen%20Verrecht%20Large%20copygm.jpg')"><img class="deco spin" src="Asset%202horst.png" alt="" style="right:-7%;top:4%;width:clamp(80px,40vw,560px)"><img class="deco float" src="Asset%208horst.png" alt="" style="left:44%;bottom:-6%;width:clamp(80px,20vw,560px)"><img class="deco spin rev" src="Asset%205horst.png" alt="" style="left:-6%;bottom:-8%;width:clamp(80px,16vw,560px)"><img class="deco float" src="Asset%206horst.png" alt="" style="right:24%;top:-3%;width:clamp(80px,12vw,560px)"><img class="deco float" src="Asset%204horst.png" alt="" style="right:3%;bottom:-5%;width:clamp(80px,17vw,560px)">
+  <section class="hero band-dark" style="--hero:url('697926b88f08d8ef62a432e1_1.%20Dark%20Skies%20%C2%A9%20Jeroen%20Verrecht%20Large%20copygm.jpg')"><img class="deco spin" src="Asset%202horst.png" alt="" style="right:calc(1% + 10.9vw);top:calc(1% + 10.9vw);width:clamp(56px,32vw,520px)"><img class="deco float" src="Asset%208horst.png" alt="" style="left:calc(40% + 1.8vw + 22px);bottom:calc(1% + 1.8vw + 22px);width:clamp(56px,15vw,520px)"><img class="deco spin rev" src="Asset%205horst.png" alt="" style="left:calc(1% + 4.1vw);bottom:calc(1% + 4.1vw);width:clamp(56px,12vw,520px)"><img class="deco float" src="Asset%206horst.png" alt="" style="right:calc(24% + 1.2vw + 22px);top:calc(1% + 1.2vw + 22px);width:clamp(56px,10vw,520px)"><img class="deco float" src="Asset%204horst.png" alt="" style="right:calc(2% + 1.7vw + 22px);bottom:calc(1% + 1.7vw + 22px);width:clamp(56px,14vw,520px)">
     
     
     
@@ -213,7 +212,7 @@ footer a:hover{color:var(--pink)}
 
 
   <div class="marquee" aria-hidden="true"><div class="mqtrack"><div class="mq"><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%202horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%208horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%205horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%206horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%204horst.png" alt=""></div><div class="mq"><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%202horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%208horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%205horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%206horst.png" alt=""><span>Horst Arts and Music Festival 6-8.05.2027</span><img src="Asset%204horst.png" alt=""></div></div></div>
-  <section class="band-dark"><img class="deco spin" src="Asset%203horst.png" alt="" style="right:-6%;top:8%;width:clamp(80px,24vw,560px)"><img class="deco float" src="Asset%206horst.png" alt="" style="left:-5%;bottom:-6%;width:clamp(80px,16vw,560px)">
+  <section class="band-dark"><img class="deco spin" src="Asset%203horst.png" alt="" style="right:calc(1% + 6.8vw);top:calc(4% + 6.8vw);width:clamp(56px,20vw,520px)"><img class="deco float" src="Asset%206horst.png" alt="" style="left:calc(1% + 1.7vw + 22px);bottom:calc(2% + 1.7vw + 22px);width:clamp(56px,14vw,520px)">
     <div class="wrap theme-grid theme">
       <div>
         <h2 class="h2">2027</h2>
@@ -236,7 +235,7 @@ footer a:hover{color:var(--pink)}
 
   <div class="band-wrap"><img class="band-photo" src="69792da7f699868357cfd57a_7.%20Moon%20Ra%20%C2%A9%20Kristina%20Railaite%20Large%20copygm.jpg" alt="Crowd at the Moon Ra stage"></div>
 
-  <section class="band-dark"><img class="deco spin rev" src="Asset%207horst.png" alt="" style="right:-6%;top:3%;width:clamp(80px,22vw,560px)"><img class="deco float" src="Asset%204horst.png" alt="" style="left:-6%;bottom:6%;width:clamp(80px,16vw,560px)"><img class="deco spin" src="Asset%208horst.png" alt="" style="right:30%;bottom:-6%;width:clamp(80px,12vw,560px)">
+  <section class="band-dark"><img class="deco spin rev" src="Asset%207horst.png" alt="" style="right:calc(1% + 6.1vw);top:calc(1% + 6.1vw);width:clamp(56px,18vw,520px)"><img class="deco float" src="Asset%204horst.png" alt="" style="left:calc(1% + 1.7vw + 22px);bottom:calc(3% + 1.7vw + 22px);width:clamp(56px,14vw,520px)"><img class="deco spin" src="Asset%208horst.png" alt="" style="right:calc(30% + 3.7vw);bottom:calc(1% + 3.7vw);width:clamp(56px,11vw,520px)">
     <div class="wrap">
       <h2 class="h2">MUSIC</h2>
 
@@ -522,7 +521,7 @@ footer a:hover{color:var(--pink)}
 
   <div class="band-wrap"><img class="band-photo" src="69792d825c8539cbae84a290_Kopie%20van%20250501%20-%20HORST%20-%20DAY%2001%20-%20ILLIASTEIRLINCK%20-%209593%20copygm.jpg" alt="Performance surrounded by an audience"></div>
 
-  <section class="band-dark"><img class="deco spin" src="Asset%202horst.png" alt="" style="left:-7%;top:5%;width:clamp(80px,20vw,560px)"><img class="deco float" src="Asset%208horst.png" alt="" style="right:-5%;bottom:3%;width:clamp(80px,22vw,560px)"><img class="deco spin rev" src="Asset%205horst.png" alt="" style="right:20%;top:-4%;width:clamp(80px,11vw,560px)">
+  <section class="band-dark"><img class="deco spin" src="Asset%202horst.png" alt="" style="left:calc(1% + 5.4vw);top:calc(2% + 5.4vw);width:clamp(56px,16vw,520px)"><img class="deco float" src="Asset%208horst.png" alt="" style="right:calc(1% + 2.2vw + 22px);bottom:calc(2% + 2.2vw + 22px);width:clamp(56px,18vw,520px)"><img class="deco spin rev" src="Asset%205horst.png" alt="" style="right:calc(20% + 3.4vw);top:calc(1% + 3.4vw);width:clamp(56px,10vw,520px)">
     <div class="wrap">
       <h2 class="h2">ARTS</h2>
 
@@ -536,7 +535,7 @@ footer a:hover{color:var(--pink)}
 <li><span>Delphine Dénéréaz</span></li>
 <li><span>Eline Dewit</span></li>
 <li><span>Emma Cogné &amp; Flore Fockedey</span></li>
-<li><a href="esben-weile-kjaer.html">Esben Weile Kjaer -Lions</a></li>
+<li><a href="esben-weile-kjaer.html">Esben Weile Kjaer</a></li>
 <li><span>Fallon Mayanja</span></li>
 <li><span>L'ÉQUIPE architectes</span></li>
 <li><span>Lisa Vereertbrugghen</span></li>
@@ -557,7 +556,7 @@ footer a:hover{color:var(--pink)}
 
 
   <div class="marquee m2" aria-hidden="true"><div class="mqtrack"><div class="mq"><span>Everything is almost something.</span><img src="Asset%203horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%207horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%204horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%202horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%208horst.png" alt=""></div><div class="mq"><span>Everything is almost something.</span><img src="Asset%203horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%207horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%204horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%202horst.png" alt=""><span>Everything is almost something.</span><img src="Asset%208horst.png" alt=""></div></div></div>
-  <section class="band-dark"><img class="deco spin" src="Asset%205horst.png" alt="" style="right:-4%;top:-3%;width:clamp(80px,15vw,560px)"><img class="deco float" src="Asset%203horst.png" alt="" style="left:-5%;top:1%;width:clamp(80px,14vw,560px)"><img class="deco spin rev" src="Asset%207horst.png" alt="" style="right:30%;bottom:-3%;width:clamp(80px,11vw,560px)">
+  <section class="band-dark"><img class="deco spin" src="Asset%205horst.png" alt="" style="right:calc(1% + 4.1vw);top:calc(0% + 4.1vw);width:clamp(56px,12vw,520px)"><img class="deco float" src="Asset%203horst.png" alt="" style="left:calc(1% + 1.4vw + 22px);top:calc(0% + 1.4vw + 22px);width:clamp(56px,12vw,520px)">
     <div class="wrap wide">
       <div class="tt-head">
         <h2 class="h2">TIMETABLE</h2>
@@ -652,7 +651,7 @@ footer a:hover{color:var(--pink)}
   </section>
 
 
-  <section class="band-dark"><img class="deco float" src="Asset%206horst.png" alt="" style="right:3%;top:8%;width:clamp(80px,17vw,560px)"><img class="deco spin" src="Asset%204horst.png" alt="" style="left:-4%;bottom:-4%;width:clamp(80px,13vw,560px)"><img class="deco spin rev" src="Asset%202horst.png" alt="" style="left:40%;top:-5%;width:clamp(80px,10vw,560px)">
+  <section class="band-dark"><img class="deco float" src="Asset%206horst.png" alt="" style="right:calc(3% + 1.7vw + 22px);top:calc(4% + 1.7vw + 22px);width:clamp(56px,14vw,520px)"><img class="deco spin" src="Asset%204horst.png" alt="" style="left:calc(1% + 3.7vw);bottom:calc(2% + 3.7vw);width:clamp(56px,11vw,520px)"><img class="deco spin rev" src="Asset%202horst.png" alt="" style="left:calc(40% + 3.1vw);top:calc(1% + 3.1vw);width:clamp(56px,9vw,520px)">
     <div class="wrap cols">
       <div>
         <h2 class="h2">INFO</h2>
@@ -671,7 +670,7 @@ footer a:hover{color:var(--pink)}
   </section>
 
 
-  <section class="band-dark"><img class="deco spin" src="Asset%208horst.png" alt="" style="right:-6%;top:3%;width:clamp(80px,20vw,560px)"><img class="deco float" src="Asset%202horst.png" alt="" style="left:-6%;bottom:2%;width:clamp(80px,15vw,560px)"><img class="deco spin rev" src="Asset%207horst.png" alt="" style="right:8%;bottom:-6%;width:clamp(80px,14vw,560px)"><img class="deco float" src="Asset%205horst.png" alt="" style="left:36%;top:-4%;width:clamp(80px,9vw,560px)">
+  <section class="band-dark"><img class="deco spin" src="Asset%208horst.png" alt="" style="right:calc(1% + 5.4vw);top:calc(2% + 5.4vw);width:clamp(56px,16vw,520px)"><img class="deco float" src="Asset%202horst.png" alt="" style="left:calc(1% + 1.6vw + 22px);bottom:calc(2% + 1.6vw + 22px);width:clamp(56px,13vw,520px)"><img class="deco spin rev" src="Asset%207horst.png" alt="" style="right:calc(8% + 4.1vw);bottom:calc(1% + 4.1vw);width:clamp(56px,12vw,520px)"><img class="deco float" src="Asset%205horst.png" alt="" style="left:calc(36% + 1.0vw + 22px);top:calc(1% + 1.0vw + 22px);width:clamp(56px,8vw,520px)">
     <div class="wrap">
       <h2 class="h2" style="margin-bottom:40px">PRACTICAL</h2>
 
