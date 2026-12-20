@@ -175,7 +175,92 @@ footer a:hover{color:var(--pink)}
   .band-photo{width:calc(100% - 48px)}
   .deco:nth-of-type(n+4){display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin,.float,.mqtrack,.track{animation:none;transition:none}}
+
+/* ===== v6 ===== */
+:root{--tbg:var(--lime);--tfg:var(--ink)}
+body[data-page="about"]{--tbg:var(--ink);--tfg:var(--lime)}
+body[data-page="faq"]{--tbg:var(--magenta);--tfg:var(--mint)}
+.deco,.mqtrack{will-change:transform;backface-visibility:hidden}
+section[id]{scroll-margin-top:90px}
+.wrap.wide{width:min(1760px,100% - 48px)}
+/* header */
+header.top .wrap{gap:20px}
+nav ul{gap:clamp(14px,2vw,34px);flex-wrap:nowrap}
+nav a{font-size:clamp(18px,1.9vw,28px);white-space:nowrap}
+.ticket{flex:none;font-family:var(--head);font-size:clamp(20px,2vw,30px);background:var(--tbg);color:var(--tfg);border:2pt solid var(--line);padding:8px 22px;line-height:1.1}
+.ticket:hover{background:var(--pink);color:var(--ink)}
+header.top nav{margin-left:auto}
+/* links */
+.link{color:var(--lime);font-weight:700}
+.link:hover{color:var(--pink)}
+body[data-page="about"] .link,body[data-page="faq"] .link{background:var(--ink);padding:0 .3em}
+/* hero lead */
+.lead-wrap{padding-bottom:0}
+.theme .lead,.lead{font-family:var(--head);font-size:clamp(44px,8.5vw,150px);line-height:1;color:var(--lime);margin:0 0 .5em;max-width:none}
+.theme-grid{margin-top:0}
+/* typography arts */
+.arts-intro{font-weight:800;font-size:22px;max-width:78ch}
+.detail .text p{font-weight:400}
+.detail .text.intro p:first-child{font-weight:800;font-size:22px}
+/* photos with hover */
+.hv{position:relative;display:block;overflow:hidden;border:2pt solid var(--line);outline:2pt solid var(--line);outline-offset:8px}
+.hv img{display:block;width:100%;height:100%;object-fit:cover;border:0;outline:0;max-width:none}
+.hv img.orig{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}
+.hv:hover img.orig{opacity:1}
+.hv.band{width:min(1500px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px)}
+.hv.s{border:0;outline:0;flex:0 0 100%;height:100%}
+.hv.s img{object-fit:contain}
+.hv.plain{border:0;outline:0}
+/* detail */
+.detail .wrap{width:min(1560px,100% - 48px)}
+.detail .h1{font-size:clamp(38px,5.6vw,96px)}
+.dgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start;margin-top:40px}
+.dgrid.solo{grid-template-columns:minmax(0,70ch)}
+.dgrid .text{margin-top:0;max-width:none}
+.dgrid .photo{margin-top:0;max-width:none;position:sticky;top:120px}
+.slider{max-width:none}
+.slides{aspect-ratio:4/5}
+.dcol iframe{max-width:none}
+.dcol .sc{max-width:none}
+/* arts list alignment */
+.lineup.arts{display:block;columns:2;column-gap:56px}
+.lineup.arts li{display:block;break-inside:avoid;margin-bottom:6px}
+.lineup.arts li::after{display:none}
+/* timetable */
+.tt-page{padding:70px 0 140px}
+.tt-grid{display:grid;grid-template-columns:48px repeat(9,minmax(0,1fr));column-gap:5px;padding-bottom:40px}
+.tt-stagehead{min-height:150px}
+.tt-stagehead h3{font-size:clamp(19px,1.7vw,28px)}
+.tt-stagehead span{font-size:12px}
+.tt-axis b{font-size:17px}
+.blk{font-size:15px;line-height:1.18;padding:6px 8px}
+.blk time{font-size:12px}
+.blk.short{font-size:12.5px;padding:2px 8px}
+.blk.short time{font-size:12px}
+@media (max-width:1300px){.tt-scroll{overflow-x:auto}.tt-grid{min-width:1500px}}
+/* arrows */
+p.arrow{display:flex;gap:.5em}
+p.arrow .ar{flex:none;width:1.1em}
+p.indent{padding-left:1.6em}
+/* about contact */
+.ca{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;margin-top:48px}
+.ca .h3{margin-bottom:14px}
+.ca p{overflow-wrap:anywhere}
+/* footer */
+.foot{grid-template-columns:1.2fr 1fr 1fr 1fr}
+@media (max-width:860px){
+ header.top .wrap{flex-wrap:wrap;gap:6px 12px;padding:8px 0}
+ header.top nav{order:3;width:100%;margin:0}
+ nav ul{justify-content:space-between;gap:8px}
+ nav a{font-size:17px}
+ .dgrid,.ca{grid-template-columns:1fr;gap:36px}
+ .dgrid .photo{position:static}
+ .lineup.arts{columns:1}
+ .hv.band{width:calc(100% - 48px)}
+ section[id]{scroll-margin-top:130px}
+}
+body[data-page="artist"] header.top .wrap,body[data-page="art"] header.top .wrap,body[data-page="timetable"] header.top .wrap{width:min(1560px,100% - 48px)}
+body[data-page="home"] .tt-page~*{}
 </style>
 </head>
 <body data-page="about">
@@ -183,17 +268,9 @@ footer a:hover{color:var(--pink)}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="about.html" data-nav="about" class="on">About</a></li>
-
-        <li><a href="faq.html" data-nav="faq">FAQ</a></li>
-
-      </ul>
-
-    </nav>
+    <nav aria-label="Main"><ul><li><a href="index.html#music">Music</a></li><li><a href="index.html#arts">Arts</a></li><li><a href="timetable.html">Timetable</a></li><li><a href="index.html#practical">Practical</a></li><li><a href="about.html" class="on">About</a></li></ul></nav>
+    <a class="ticket" href="index.html#practical">TICKET</a>
   </div>
-
 </header>
 
 <main id="app">
@@ -223,23 +300,24 @@ footer a:hover{color:var(--pink)}
 
           <p>The three-day music festival, with an experimental curated selection of newcomers alongside solid fixtures of the electronic music scene, has the ambition to transform ASIAT into a dynamic and explosive site, resonating with all kinds of audiences. It wants to show the potential of rave as a regenerative force, as a trigger for solidarity and congeniality, and as a reminder to join forces.</p>
 
-          <h2 class="h3" style="margin:48px 0 14px">CONTACT</h2>
+          <div class="ca"><div><h2 class="h3" >CONTACT</h2>
 
           <p>For general inquiries, please email us at <a class="link" href="mailto:info@horstartsandmusic.com">info@horstartsandmusic.com</a></p>
 
           <p>For press inquiries, please email us at <a class="link" href="mailto:press@horstartsandmusic.com">press@horstartsandmusic.com</a></p>
 
-          <h2 class="h3" style="margin:48px 0 14px">ADDRESS</h2>
+          </div><div><h2 class="h3" >ADDRESS</h2>
 
           <p>Asiat Park,<br>Mechelsesteenweg 255,<br>1800 Vilvoorde<br>Belgium</p>
 
+        </div></div>
         </div>
 
       </div>
 
       <div class="about-photos">
-        <img src="6512f7990a93b8683413da5c_horst-2%20copygm.jpg" alt="Cooling tower in clouds of smoke">
-        <img src="6512f798971f08e3fd167b87_Image%2038%20copygm.jpg" alt="Base of a cooling tower behind tall grass">
+        <span class="hv "><img src="6512f7990a93b8683413da5c_horst-2%20copygm.jpg" alt="Cooling tower in clouds of smoke" loading="lazy"><img class="orig" src="6512f7990a93b8683413da5c_horst-2.jpeg" alt="" aria-hidden="true" loading="lazy"></span>
+        <span class="hv "><img src="6512f798971f08e3fd167b87_Image%2038%20copygm.jpg" alt="Base of a cooling tower behind tall grass" loading="lazy"><img class="orig" src="6512f798971f08e3fd167b87_Image%2038.jpeg" alt="" aria-hidden="true" loading="lazy"></span>
       </div>
 
       </div>
@@ -253,41 +331,22 @@ footer a:hover{color:var(--pink)}
 <footer>
   <div class="wrap foot">
     <div><a class="logo" href="index.html"><img src="Asset%201horst.png" alt="Horst"></a></div>
-
     <ul>
-      <li><a href="https://horstartsandmusic.com/pages/about">About</a></li>
-
-      <li><a href="https://horstartsandmusic.com/editorial">Editorial</a></li>
-
-      <li><a href="https://horstartsandmusic.com/archive">Archive</a></li>
-
+      <li><a href="about.html">About</a></li>
+      <li><span class="nolink">Editorial</span></li><li><span class="nolink">Archive</span></li>
       <li><a href="https://horstartsandmusic.bigcartel.com/products">Shop</a></li>
-
-      <li><a href="https://horstartsandmusic.com/faq/festival">FAQ</a></li>
-
-      <li><a href="https://horstartsandmusic.com/internships">Internships</a></li>
-
-      <li><a href="https://horstartsandmusic.com/jobs">Jobs</a></li>
-
-      <li><span class="nolink">Press</span></li>
-
-      <li><a href="https://horstartsandmusic.com/partners">Partners</a></li>
-
+      <li><a href="faq.html">FAQ</a></li>
     </ul>
-
+    <ul>
+      <li><span class="nolink">Internships</span></li><li><span class="nolink">Jobs</span></li><li><span class="nolink">Press</span></li><li><span class="nolink">Partners</span></li>
+    </ul>
     <ul>
       <li><a href="https://www.instagram.com/horstartsandmusic/" target="_blank" rel="noopener">Instagram</a></li>
-
       <li><a href="https://www.facebook.com/horstartsandmusic/" target="_blank" rel="noopener">Facebook</a></li>
-
       <li><a href="https://www.youtube.com/channel/UC0kdj044melq7HwM1FhcRRA" target="_blank" rel="noopener">Youtube</a></li>
-
       <li><a href="https://www.tiktok.com/@horstartsandmusic" target="_blank" rel="noopener">TikTok</a></li>
-
     </ul>
-
   </div>
-
 </footer>
 </body>
 </html>
