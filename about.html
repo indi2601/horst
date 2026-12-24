@@ -11,8 +11,8 @@
   --head:"fuuld",sans-serif;--body:"host-grotesk",sans-serif;
   --bg:var(--ink);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--lime);
 }
-body[data-page="about"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--ink);--acc:var(--lime)}
-body[data-page="faq"]{--bg:var(--mint);--fg:var(--ink);--line:var(--ink);--link:var(--magenta);--hover:var(--ink);--hfill:var(--magenta);--hstroke:var(--ink);--acc:var(--magenta)}
+body[data-page="about"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--magenta);--acc:var(--lime)}
+body[data-page="faq"]{--bg:var(--mint);--fg:var(--ink);--line:var(--magenta);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
@@ -60,7 +60,7 @@ nav a.on{color:var(--link)}
 .hero .date{font-family:var(--head);font-size:clamp(34px,5.5vw,92px);color:var(--lime);margin-top:28px;line-height:1}
 
 /* marquee */
-.marquee{overflow:hidden;background:var(--lime);color:var(--ink);border-block:2pt solid var(--ink);padding:14px 0;position:relative;z-index:5}
+.marquee{overflow:hidden;background:var(--lime);color:var(--ink);padding:14px 0;position:relative;z-index:5}
 .marquee.m2{background:var(--magenta);color:var(--mint)}
 .mqtrack{display:flex;width:max-content;animation:mq 34s linear infinite}
 .m2 .mqtrack{animation-direction:reverse;animation-duration:40s}
@@ -99,10 +99,10 @@ nav a.on{color:var(--link)}
 .tt-head{margin-bottom:36px}
 .tt-scroll{overflow:visible}
 .tt-grid{display:grid;grid-template-columns:40px repeat(9,minmax(0,1fr));column-gap:4px}
-.tt-stagehead{border:2pt solid var(--mint);padding:10px 8px 12px;margin-bottom:6px;min-height:112px}
+.tt-stagehead{border:0;padding:10px 8px 12px;margin-bottom:6px;min-height:112px}
 .tt-stagehead h3{font-family:var(--head);font-weight:400;font-size:clamp(17px,1.6vw,24px);line-height:1.05;color:var(--lime);margin-bottom:6px;overflow-wrap:anywhere}
 .tt-stagehead span{display:block;font-size:10.5px;line-height:1.3;font-style:normal;font-weight:400}
-.tt-col{position:relative;background-image:repeating-linear-gradient(to bottom,#4a5a54 0 2px,transparent 2px var(--h));border:2px solid #4a5a54;border-top:0}
+.tt-col{position:relative}
 .tt-axis{border:0;background:none!important}
 .tt-axis b{position:absolute;right:4px;transform:translateY(-50%);font-family:var(--head);font-weight:400;font-size:14px;color:var(--mint)}
 .tt-axis b.first{transform:none}
@@ -160,7 +160,7 @@ footer a:hover{color:var(--pink)}
 .slides{overflow:hidden;background:var(--ink);aspect-ratio:3/2}
 .track{display:flex;height:100%;transition:transform .5s ease}
 .slider .track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;border:0;outline:0}
-.slider button{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:2pt solid var(--ink);background:var(--mint);color:var(--ink);font:400 30px/1 var(--head);cursor:pointer}
+.slider button{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;background:var(--mint);color:var(--ink);font:400 30px/1 var(--head);cursor:pointer}
 .slider button:hover{color:var(--magenta)}
 .slider{position:relative}
 .slider .prev{left:14px}.slider .next{right:14px}
@@ -191,7 +191,7 @@ nav a{font-size:clamp(18px,1.9vw,28px);white-space:nowrap}
 .ticket:hover{background:var(--pink);color:var(--ink)}
 header.top nav{margin-left:auto}
 /* links */
-.link{color:var(--lime);font-weight:700}
+.link{color:var(--lime);font-weight:400}
 .link:hover{color:var(--pink)}
 /* hero lead */
 .lead-wrap{padding-bottom:0}
@@ -258,15 +258,15 @@ p.indent{padding-left:1.6em}
  .hv.band{width:calc(100% - 48px)}
  section[id]{scroll-margin-top:130px}
 }
-body[data-page="artist"] header.top .wrap,body[data-page="art"] header.top .wrap,body[data-page="timetable"] header.top .wrap{width:min(1560px,100% - 48px)}
+body[data-page="timetable"] header.top .wrap{width:min(1760px,100% - 96px)}
 body[data-page="home"] .tt-page~*{}
 
 /* ===== v7 ===== */
-body{font-weight:500}
-.lineup{font-weight:500}
-.detail .text p{font-weight:500}
-.photo figcaption{font-weight:500}
-em{font-style:italic;font-weight:500}
+body{font-weight:400}
+.lineup{font-weight:400}
+.detail .text p{font-weight:400}
+.photo figcaption{font-weight:400}
+em{font-style:italic;font-weight:400}
 header.top{border-bottom:0}
 footer{border-top:0}
 .ticket{border:0}
@@ -275,32 +275,15 @@ nav ul{gap:clamp(18px,3vw,48px)}
 nav a{font-size:clamp(22px,2.4vw,34px)}
 .detail .h1{font-size:clamp(44px,7vw,120px)}
 .lead{-webkit-text-stroke:3pt var(--magenta);paint-order:stroke fill}
-body[data-page="faq"] .link{-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
-body[data-page="faq"] .link:hover{color:var(--pink)}
 /* fixed, growing shapes */
 .deco.grow{height:auto}
-.deco.grow img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto;max-width:none;opacity:0;animation-duration:var(--gd,3.6s);animation-iteration-count:infinite;animation-timing-function:linear;will-change:opacity}
+.grow img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto;max-width:none;opacity:0;animation-duration:var(--gd,3.6s);animation-iteration-count:infinite;animation-timing-function:linear;will-change:opacity}
 .grow .f1{animation-name:gf1}.grow .f2{animation-name:gf2}.grow .f3{animation-name:gf3}.grow .f4{animation-name:gf4}.grow .f5{animation-name:gf5}
 @keyframes gf1{0%,12.49%{opacity:1}12.5%,100%{opacity:0}}
-@keyframes gf2{0%{opacity:0}12.5%,24.99%{opacity:1}25%,87.49%{opacity:0}87.5%,100%{opacity:1}}
+@keyframes gf2{0%,12.49%{opacity:0}12.5%,24.99%{opacity:1}25%,87.49%{opacity:0}87.5%,100%{opacity:1}}
 @keyframes gf3{0%,24.99%{opacity:0}25%,37.49%{opacity:1}37.5%,74.99%{opacity:0}75%,87.49%{opacity:1}87.5%,100%{opacity:0}}
 @keyframes gf4{0%,37.49%{opacity:0}37.5%,49.99%{opacity:1}50%,62.49%{opacity:0}62.5%,74.99%{opacity:1}75%,100%{opacity:0}}
 @keyframes gf5{0%,49.99%{opacity:0}50%,62.49%{opacity:1}62.5%,100%{opacity:0}}
-
-/* timetable blocks: no stroke */
-.blk{border:0;padding:10px 10px;font-weight:700}
-.blk time{margin-bottom:3px}
-.blk.short{padding:4px 10px;font-size:12px;line-height:1.15;overflow:hidden}
-.blk.short time{display:block;margin:0;font-size:12px}
-/* slideshow: frame follows each photo */
-.slides{--sh:min(78vh,820px);height:var(--sh);aspect-ratio:auto;border:0!important;outline:0!important;background:none}
-.slider .track{height:100%}
-.sl{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:22px}
-.hv.s{flex:none;width:min(100%,calc((var(--sh) - 44px)*var(--r)));aspect-ratio:var(--r);height:auto;border:2pt solid var(--line)!important;outline:2pt solid var(--line)!important;outline-offset:8px!important}
-.hv.s img{object-fit:cover}
-.photo.slider .hv img{border:0!important;outline:0!important}
-@media (max-width:860px){.deco.m-hide{display:none}.slides{--sh:min(70vh,560px)}}
-
 .gA .f1{width:82.82%}
 .gA .f2{width:87.15%}
 .gA .f3{width:91.35%}
@@ -343,6 +326,27 @@ body[data-page="faq"] .link:hover{color:var(--pink)}
 .gH .f4{width:96.14%}
 .gH .f5{width:100.00%}
 .hero .deco{width:clamp(56px,13vw,260px)!important}
+
+/* ===== v10 ===== */
+.wrap{width:min(1560px,100% - 96px)}
+.detail .wrap{width:min(1560px,100% - 96px)}
+.wrap.wide{width:min(1760px,100% - 96px)}
+@media (max-width:860px){.wrap,.detail .wrap,.wrap.wide{width:calc(100% - 48px)}}
+header.top .wrap{padding:24px 0}
+.logo img{height:clamp(56px,7vw,92px)}
+footer .logo img{height:clamp(56px,7vw,92px)}
+.ticket{font-size:clamp(22px,2.4vw,34px);padding:8px 22px}
+.theme-grid .h2{font-size:clamp(44px,8.5vw,150px)}
+.sub,.h3,.theme h3{text-wrap:balance}
+details .body{padding:0 0 20px}
+details .body>*:last-child{margin-bottom:0}
+summary:hover{color:var(--pink)}
+.mq .mqs{display:block;position:relative;flex:none;height:clamp(40px,5.4vw,80px);width:auto}
+.mq .mqs img{height:auto}
+.detail{padding-bottom:260px}
+body[data-page="artist"],body[data-page="art"]{--bg:var(--lime);--fg:var(--ink);--line:var(--magenta);--link:var(--magenta);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta);--tbg:var(--ink);--tfg:var(--lime)}
+body[data-page="artist"] .ticket,body[data-page="art"] .ticket{background:var(--ink);color:var(--lime)}
+body[data-page="artist"] .link:hover,body[data-page="art"] .link:hover{color:var(--pink)}
 </style>
 </head>
 <body data-page="about">
@@ -356,7 +360,7 @@ body[data-page="faq"] .link:hover{color:var(--pink)}
 </header>
 
 <main id="app">
-  <section class="detail band-magenta" style="min-height:80vh"><span class="deco grow gA" aria-hidden="true" style="right:calc(1% + 7.5vw);top:calc(3% + 7.5vw);width:clamp(56px,22vw,520px);aspect-ratio:786/800;--gd:3.8s"><img class="f1" src="Asset%2010horst.png" alt=""><img class="f2" src="Asset%2011horst.png" alt=""><img class="f3" src="Asset%2012horst.png" alt=""><img class="f4" src="Asset%2013horst.png" alt=""><img class="f5" src="Asset%2014horst.png" alt=""></span><span class="deco grow gE" aria-hidden="true" style="left:calc(1% + 1.7vw + 22px);bottom:calc(2% + 1.7vw + 22px);width:clamp(56px,14vw,520px);aspect-ratio:625/783;--gd:4.0s"><img class="f1" src="Asset%2032horst.png" alt=""><img class="f2" src="Asset%2033horst.png" alt=""><img class="f3" src="Asset%2034horst.png" alt=""><img class="f4" src="Asset%2035horst.png" alt=""><img class="f5" src="Asset%2036horst.png" alt=""></span><span class="deco grow gD" aria-hidden="true" style="right:calc(6% + 4.1vw);bottom:calc(2% + 4.1vw);width:clamp(56px,12vw,520px);aspect-ratio:760/784;--gd:3.6s"><img class="f1" src="Asset%2026horst.png" alt=""><img class="f2" src="Asset%2027horst.png" alt=""><img class="f3" src="Asset%2028horst.png" alt=""><img class="f4" src="Asset%2029horst.png" alt=""><img class="f5" src="Asset%2030horst.png" alt=""></span><span class="deco grow gG m-hide" aria-hidden="true" style="left:calc(40% + 1.1vw + 22px);top:calc(1% + 1.1vw + 22px);width:clamp(56px,9vw,520px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span>
+  <section class="detail band-magenta" style="min-height:80vh"><span class="deco grow gA" aria-hidden="true" style="left:3vw;bottom:28px;width:clamp(70px,11vw,220px);aspect-ratio:786/800;--gd:3.8s"><img class="f1" src="Asset%2010horst.png" alt=""><img class="f2" src="Asset%2011horst.png" alt=""><img class="f3" src="Asset%2012horst.png" alt=""><img class="f4" src="Asset%2013horst.png" alt=""><img class="f5" src="Asset%2014horst.png" alt=""></span><span class="deco grow gC" aria-hidden="true" style="left:44vw;bottom:28px;width:clamp(70px,11vw,220px);aspect-ratio:665/784;--gd:4.2s"><img class="f1" src="Asset%2021horst.png" alt=""><img class="f2" src="Asset%2022horst.png" alt=""><img class="f3" src="Asset%2023horst.png" alt=""><img class="f4" src="Asset%2024horst.png" alt=""><img class="f5" src="Asset%2025horst.png" alt=""></span><span class="deco grow gG" aria-hidden="true" style="right:4vw;bottom:28px;width:clamp(70px,11vw,220px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span>
     
     <div class="wrap">
       <h1 class="h1" style="margin-bottom:56px">ABOUT</h1>
@@ -398,8 +402,8 @@ body[data-page="faq"] .link:hover{color:var(--pink)}
       </div>
 
       <div class="about-photos">
-        <span class="hv "><img src="6512f7990a93b8683413da5c_horst-2%20copygm.jpg" alt="Cooling tower in clouds of smoke" loading="lazy"><img class="orig" src="6512f7990a93b8683413da5c_horst-2.jpeg" alt="" aria-hidden="true" loading="lazy"></span>
-        <span class="hv "><img src="6512f798971f08e3fd167b87_Image%2038%20copygm.jpg" alt="Base of a cooling tower behind tall grass" loading="lazy"><img class="orig" src="6512f798971f08e3fd167b87_Image%2038.jpeg" alt="" aria-hidden="true" loading="lazy"></span>
+        <span class="hv "><img src="6512f7990a93b8683413da5c_horst-2.jpeg" alt="Cooling tower in clouds of smoke" loading="lazy"><img class="orig" src="6512f7990a93b8683413da5c_horst-2%20copygm.jpg" alt="" aria-hidden="true" loading="lazy"></span>
+        <span class="hv "><img src="6512f798971f08e3fd167b87_Image%2038.jpeg" alt="Base of a cooling tower behind tall grass" loading="lazy"><img class="orig" src="6512f798971f08e3fd167b87_Image%2038%20copygm.jpg" alt="" aria-hidden="true" loading="lazy"></span>
       </div>
 
       </div>
