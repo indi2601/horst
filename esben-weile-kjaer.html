@@ -11,8 +11,8 @@
   --head:"fuuld",sans-serif;--body:"host-grotesk",sans-serif;
   --bg:var(--ink);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--lime);
 }
-body[data-page="about"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--magenta);--acc:var(--lime)}
-body[data-page="faq"]{--bg:var(--mint);--fg:var(--ink);--line:var(--magenta);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta)}
+body[data-page="about"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--lime);--acc:var(--lime)}
+body[data-page="faq"]{--bg:var(--mint);--fg:var(--ink);--line:var(--magenta);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--green);--acc:var(--magenta)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
@@ -347,6 +347,30 @@ summary:hover{color:var(--pink)}
 body[data-page="artist"],body[data-page="art"]{--bg:var(--lime);--fg:var(--ink);--line:var(--magenta);--link:var(--magenta);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta);--tbg:var(--ink);--tfg:var(--lime)}
 body[data-page="artist"] .ticket,body[data-page="art"] .ticket{background:var(--ink);color:var(--lime)}
 body[data-page="artist"] .link:hover,body[data-page="art"] .link:hover{color:var(--pink)}
+
+/* ===== v11 ===== */
+.hero:hover{background:linear-gradient(rgba(26,39,35,.45),rgba(26,39,35,.88)),var(--heroh) center/cover no-repeat}
+.ticket{margin-left:clamp(14px,2.2vw,36px)}
+.lead{line-height:1}
+.arts-intro{font-weight:400;font-size:20px}
+.lineup,.lineup a,.lineup span{font-weight:500}
+.detail .text.intro p:first-child{font-size:inherit}
+.detail{padding-bottom:340px}
+body[data-page="artist"],body[data-page="art"]{--bg:var(--green);--fg:var(--ink);--line:var(--mint);--link:var(--mint);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta);--tbg:var(--ink);--tfg:var(--lime)}
+.tt-col{background:rgba(230,240,232,.07)}
+.tt-stagehead{background:rgba(230,240,232,.07);margin-bottom:0;padding-left:10px;padding-right:10px}
+/* slideshow: frame follows each photo */
+.slides{--sh:min(78vh,820px);height:var(--sh);aspect-ratio:auto;border:0!important;outline:0!important;background:none}
+.slider .track{height:100%}
+.sl{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:22px}
+.hv.s{flex:none;width:min(100%,calc((var(--sh) - 44px)*var(--r)));aspect-ratio:var(--r);height:auto;border:2pt solid var(--line)!important;outline:2pt solid var(--line)!important;outline-offset:8px!important}
+.hv.s img{object-fit:cover}
+.photo.slider .hv img{border:0!important;outline:0!important}
+@media (max-width:860px){.slides{--sh:min(70vh,560px)}}
+.srow{position:relative;height:clamp(110px,17vw,270px);margin-top:48px}
+.srow .deco{position:absolute;height:auto}
+@media (max-width:860px){.srow{height:clamp(90px,26vw,160px)}.srow .deco{width:22vw!important}}
+.detail .h1.long{font-size:clamp(32px,5vw,84px);text-wrap:balance}
 </style>
 </head>
 <body data-page="art">
@@ -359,7 +383,7 @@ body[data-page="artist"] .link:hover,body[data-page="art"] .link:hover{color:var
   </div>
 </header>
 
-<main id="app"><section class="detail band-pink"><span class="deco grow gD" aria-hidden="true" style="left:3vw;bottom:28px;width:clamp(70px,11vw,220px);aspect-ratio:760/784;--gd:3.6s"><img class="f1" src="Asset%2026horst.png" alt=""><img class="f2" src="Asset%2027horst.png" alt=""><img class="f3" src="Asset%2028horst.png" alt=""><img class="f4" src="Asset%2029horst.png" alt=""><img class="f5" src="Asset%2030horst.png" alt=""></span><span class="deco grow gF" aria-hidden="true" style="left:44vw;bottom:28px;width:clamp(70px,11vw,220px);aspect-ratio:850/771;--gd:3.2s"><img class="f1" src="Asset%2037horst.png" alt=""><img class="f2" src="Asset%2038horst.png" alt=""><img class="f3" src="Asset%2039horst.png" alt=""><img class="f4" src="Asset%2040horst.png" alt=""><img class="f5" src="Asset%2041horst.png" alt=""></span><span class="deco grow gG" aria-hidden="true" style="right:4vw;bottom:28px;width:clamp(70px,11vw,220px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span><div class="wrap"><h1 class="h1">Esben Weile Kjær -Lions</h1><div class="dgrid"><div class="dcol">
+<main id="app"><section class="detail band-pink"><span class="deco grow gE" aria-hidden="true" style="left:6vw;bottom:20px;width:clamp(60px,16vw,300px);aspect-ratio:625/783;--gd:4.0s"><img class="f1" src="Asset%2032horst.png" alt=""><img class="f2" src="Asset%2033horst.png" alt=""><img class="f3" src="Asset%2034horst.png" alt=""><img class="f4" src="Asset%2035horst.png" alt=""><img class="f5" src="Asset%2036horst.png" alt=""></span><span class="deco grow gA" aria-hidden="true" style="left:46vw;bottom:110px;width:clamp(60px,9vw,300px);aspect-ratio:786/800;--gd:3.8s"><img class="f1" src="Asset%2010horst.png" alt=""><img class="f2" src="Asset%2011horst.png" alt=""><img class="f3" src="Asset%2012horst.png" alt=""><img class="f4" src="Asset%2013horst.png" alt=""><img class="f5" src="Asset%2014horst.png" alt=""></span><span class="deco grow gH" aria-hidden="true" style="right:4vw;bottom:28px;width:clamp(60px,12vw,300px);aspect-ratio:880/784;--gd:3.0s"><img class="f1" src="Asset%2047horst.png" alt=""><img class="f2" src="Asset%2048horst.png" alt=""><img class="f3" src="Asset%2049horst.png" alt=""><img class="f4" src="Asset%2050horst.png" alt=""><img class="f5" src="Asset%2051horst.png" alt=""></span><div class="wrap"><h1 class="h1">Esben Weile Kjær -Lions</h1><div class="dgrid"><div class="dcol">
 
 <div class="text intro"><p>With two monumental golden rats, Esben Weile Kjær brings an unexpected sense of wonder to Asiat Park, transforming the space into a place where symbolism and identity are turned upside down.</p>
 <p>The work explores hierarchy and materiality. Unlike traditional monuments made of marble or silver, these sculptures are created from gold fabric and filled with air. They are glamorous and temporary, like a party, like makeup, like power itself.</p>
