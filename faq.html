@@ -11,8 +11,8 @@
   --head:"fuuld",sans-serif;--body:"host-grotesk",sans-serif;
   --bg:var(--ink);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--lime);
 }
-body[data-page="about"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--magenta);--acc:var(--lime)}
-body[data-page="faq"]{--bg:var(--mint);--fg:var(--ink);--line:var(--magenta);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta)}
+body[data-page="about"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--lime);--acc:var(--lime)}
+body[data-page="faq"]{--bg:var(--mint);--fg:var(--ink);--line:var(--magenta);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--green);--acc:var(--magenta)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
@@ -347,6 +347,30 @@ summary:hover{color:var(--pink)}
 body[data-page="artist"],body[data-page="art"]{--bg:var(--lime);--fg:var(--ink);--line:var(--magenta);--link:var(--magenta);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta);--tbg:var(--ink);--tfg:var(--lime)}
 body[data-page="artist"] .ticket,body[data-page="art"] .ticket{background:var(--ink);color:var(--lime)}
 body[data-page="artist"] .link:hover,body[data-page="art"] .link:hover{color:var(--pink)}
+
+/* ===== v11 ===== */
+.hero:hover{background:linear-gradient(rgba(26,39,35,.45),rgba(26,39,35,.88)),var(--heroh) center/cover no-repeat}
+.ticket{margin-left:clamp(14px,2.2vw,36px)}
+.lead{line-height:1}
+.arts-intro{font-weight:400;font-size:20px}
+.lineup,.lineup a,.lineup span{font-weight:500}
+.detail .text.intro p:first-child{font-size:inherit}
+.detail{padding-bottom:340px}
+body[data-page="artist"],body[data-page="art"]{--bg:var(--green);--fg:var(--ink);--line:var(--mint);--link:var(--mint);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--magenta);--tbg:var(--ink);--tfg:var(--lime)}
+.tt-col{background:rgba(230,240,232,.07)}
+.tt-stagehead{background:rgba(230,240,232,.07);margin-bottom:0;padding-left:10px;padding-right:10px}
+/* slideshow: frame follows each photo */
+.slides{--sh:min(78vh,820px);height:var(--sh);aspect-ratio:auto;border:0!important;outline:0!important;background:none}
+.slider .track{height:100%}
+.sl{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:22px}
+.hv.s{flex:none;width:min(100%,calc((var(--sh) - 44px)*var(--r)));aspect-ratio:var(--r);height:auto;border:2pt solid var(--line)!important;outline:2pt solid var(--line)!important;outline-offset:8px!important}
+.hv.s img{object-fit:cover}
+.photo.slider .hv img{border:0!important;outline:0!important}
+@media (max-width:860px){.slides{--sh:min(70vh,560px)}}
+.srow{position:relative;height:clamp(110px,17vw,270px);margin-top:48px}
+.srow .deco{position:absolute;height:auto}
+@media (max-width:860px){.srow{height:clamp(90px,26vw,160px)}.srow .deco{width:22vw!important}}
+.detail .h1.long{font-size:clamp(32px,5vw,84px);text-wrap:balance}
 </style>
 </head>
 <body data-page="faq">
