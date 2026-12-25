@@ -367,10 +367,29 @@ body[data-page="artist"],body[data-page="art"]{--bg:var(--green);--fg:var(--ink)
 .hv.s img{object-fit:cover}
 .photo.slider .hv img{border:0!important;outline:0!important}
 @media (max-width:860px){.slides{--sh:min(70vh,560px)}}
-.srow{position:relative;height:clamp(110px,17vw,270px);margin-top:48px}
+.srow{position:relative;margin-top:48px}
 .srow .deco{position:absolute;height:auto}
-@media (max-width:860px){.srow{height:clamp(90px,26vw,160px)}.srow .deco{width:22vw!important}}
 .detail .h1.long{font-size:clamp(32px,5vw,84px);text-wrap:balance}
+
+/* ===== v12 ===== */
+.hero{background:var(--hero) center/cover no-repeat}
+.hero:hover{background:var(--heroh) center/cover no-repeat}
+.hero .h1,.hero .date{text-shadow:0 2px 22px rgba(26,39,35,.5)}
+.ticket{margin-left:clamp(0px,.5vw,8px)}
+.ticket.cta{display:inline-block;margin:0}
+.theme .lead{display:block}
+.lead .l2{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.lead .yr{color:var(--hfill);-webkit-text-stroke:3pt var(--mint);paint-order:stroke fill}
+.srow .deco{position:absolute;height:auto}
+@media (max-width:860px){.srow .deco{width:auto}}
+.band-wrap{position:relative}
+.hv.band{position:relative;z-index:1}
+.detail .h1.long{font-size:clamp(28px,4.4vw,74px);text-wrap:wrap}
+@media (min-width:861px){.detail .h1.long{white-space:nowrap}}
+.hero .h1,.hero .date{text-shadow:0 0 20px rgba(26,39,35,.75),0 2px 5px rgba(26,39,35,.55)}
+.photo .deco img{border:0!important;outline:0!important}
+.detail{padding-bottom:400px}
+@media (max-width:860px){.deco.m-hide{display:none!important}}
 </style>
 </head>
 <body data-page="faq">
@@ -627,7 +646,7 @@ body[data-page="artist"],body[data-page="art"]{--bg:var(--green);--fg:var(--ink)
 
       <p class="sub" style="margin:56px 0 16px">More questions?</p>
 
-      <a class="link" href="mailto:info@horstartsandmusic.com">Contact us →</a>
+      <a class="ticket cta" href="mailto:info@horstartsandmusic.com">Contact us →</a>
       </div>
 
     </div>
