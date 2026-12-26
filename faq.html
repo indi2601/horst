@@ -390,6 +390,22 @@ body[data-page="artist"],body[data-page="art"]{--bg:var(--green);--fg:var(--ink)
 .photo .deco img{border:0!important;outline:0!important}
 .detail{padding-bottom:400px}
 @media (max-width:860px){.deco.m-hide{display:none!important}}
+
+/* ===== v13 ===== */
+section{padding:80px 0}
+.band-wrap{padding:36px 0}
+.mqw{position:relative}
+.ticket{margin-left:clamp(6px,1.1vw,16px)}
+.ticket.cta{margin-top:28px;text-transform:uppercase}
+.hv.s img,.hv.s img.orig{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv.s{position:relative}
+.detail{padding-bottom:190px;overflow:visible}
+footer{z-index:3}
+section[id]{scroll-margin-top:120px}
+.home-nav ul{gap:clamp(10px,1.4vw,24px)}
+.home-nav a{font-size:clamp(14px,1.45vw,22px)}
+body[data-page="home"] .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16px}
+@media (max-width:860px){.home-nav ul{flex-wrap:wrap;justify-content:center;gap:4px 14px}.home-nav a{font-size:15px}body[data-page="home"] .ticket{font-size:15px}}
 </style>
 </head>
 <body data-page="faq">
@@ -403,7 +419,7 @@ body[data-page="artist"],body[data-page="art"]{--bg:var(--green);--fg:var(--ink)
 </header>
 
 <main id="app">
-  <section class="detail band-mint"><span class="deco grow gB" aria-hidden="true" style="right:calc(1% + 7.5vw);top:calc(3% + 7.5vw);width:clamp(56px,22vw,520px);aspect-ratio:724/784;--gd:3.4s"><img class="f1" src="Asset%2015horst.png" alt=""><img class="f2" src="Asset%2016horst.png" alt=""><img class="f3" src="Asset%2018horst.png" alt=""><img class="f4" src="Asset%2019horst.png" alt=""><img class="f5" src="Asset%2020horst.png" alt=""></span><span class="deco grow gD" aria-hidden="true" style="left:calc(1% + 1.7vw + 22px);bottom:calc(2% + 1.7vw + 22px);width:clamp(56px,14vw,520px);aspect-ratio:760/784;--gd:3.6s"><img class="f1" src="Asset%2026horst.png" alt=""><img class="f2" src="Asset%2027horst.png" alt=""><img class="f3" src="Asset%2028horst.png" alt=""><img class="f4" src="Asset%2029horst.png" alt=""><img class="f5" src="Asset%2030horst.png" alt=""></span><span class="deco grow gF" aria-hidden="true" style="right:calc(6% + 4.1vw);bottom:calc(2% + 4.1vw);width:clamp(56px,12vw,520px);aspect-ratio:850/771;--gd:3.2s"><img class="f1" src="Asset%2037horst.png" alt=""><img class="f2" src="Asset%2038horst.png" alt=""><img class="f3" src="Asset%2039horst.png" alt=""><img class="f4" src="Asset%2040horst.png" alt=""><img class="f5" src="Asset%2041horst.png" alt=""></span><span class="deco grow gG m-hide" aria-hidden="true" style="left:calc(40% + 1.1vw + 22px);top:calc(1% + 1.1vw + 22px);width:clamp(56px,9vw,520px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span>
+  <section class="detail band-mint"><span class="deco grow gB" aria-hidden="true" style="right:calc(1% + 7.5vw);top:calc(3% + 7.5vw);width:clamp(56px,22vw,520px);aspect-ratio:724/784;--gd:3.4s"><img class="f1" src="Asset%2015horst.png" alt=""><img class="f2" src="Asset%2016horst.png" alt=""><img class="f3" src="Asset%2018horst.png" alt=""><img class="f4" src="Asset%2019horst.png" alt=""><img class="f5" src="Asset%2020horst.png" alt=""></span><span class="deco grow gD" aria-hidden="true" style="right:2vw;top:50%;width:clamp(56px,11vw,300px);aspect-ratio:760/784;--gd:3.6s"><img class="f1" src="Asset%2026horst.png" alt=""><img class="f2" src="Asset%2027horst.png" alt=""><img class="f3" src="Asset%2028horst.png" alt=""><img class="f4" src="Asset%2029horst.png" alt=""><img class="f5" src="Asset%2030horst.png" alt=""></span><span class="deco grow gF" aria-hidden="true" style="right:calc(6% + 4.1vw);bottom:calc(2% + 4.1vw);width:clamp(56px,12vw,520px);aspect-ratio:850/771;--gd:3.2s"><img class="f1" src="Asset%2037horst.png" alt=""><img class="f2" src="Asset%2038horst.png" alt=""><img class="f3" src="Asset%2039horst.png" alt=""><img class="f4" src="Asset%2040horst.png" alt=""><img class="f5" src="Asset%2041horst.png" alt=""></span><span class="deco grow gG m-hide" aria-hidden="true" style="left:calc(40% + 1.1vw + 22px);top:calc(1% + 1.1vw + 22px);width:clamp(56px,9vw,520px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span>
     
     <div class="wrap">
       <h1 class="h1" style="margin-bottom:56px">FAQ</h1>
