@@ -205,7 +205,8 @@ header.top nav{margin-left:auto}
 .hv{position:relative;display:block;overflow:hidden;border:2pt solid var(--line);outline:2pt solid var(--line);outline-offset:8px}
 .hv img{display:block;width:100%;height:100%;object-fit:cover;border:0;outline:0;max-width:none}
 .hv img.orig{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}
-.hv:hover img.orig{opacity:1}
+@media (hover:hover){.hv:hover img.orig{opacity:1}}
+.hv.on img.orig{opacity:1}
 .hv.band{width:min(1500px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px)}
 .hv.s{border:0;outline:0;flex:0 0 100%;height:100%}
 .hv.s img{object-fit:contain}
@@ -404,265 +405,124 @@ footer{z-index:3}
 section[id]{scroll-margin-top:120px}
 .home-nav ul{gap:clamp(10px,1.4vw,24px)}
 .home-nav a{font-size:clamp(14px,1.45vw,22px)}
-body[data-page="home"] .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16px}
+header.top .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16px}
 @media (max-width:860px){.home-nav ul{flex-wrap:wrap;justify-content:center;gap:4px 14px}.home-nav a{font-size:15px}body[data-page="home"] .ticket{font-size:15px}}
+
+/* ===== v14 ===== */
+.burger{display:none}
+@media (max-width:860px){
+ /* header: logo left, tickets + burger right */
+ header.top .wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:12px;padding:10px 0}
+ .logo img,footer .logo img{height:40px}
+ header.top .ticket{margin:0 0 0 auto;font-size:15px;padding:7px 14px;order:2}
+ .burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:40px;height:40px;padding:8px;background:none;border:0;cursor:pointer;order:3}
+ .burger span{display:block;height:3px;background:var(--fg);transition:transform .25s,opacity .25s}
+ header.top.open .burger span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+ header.top.open .burger span:nth-child(2){opacity:0}
+ header.top.open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+ header.top .wrap{position:static}
+ header.top nav{display:none;position:absolute;top:100%;left:0;right:0;width:auto;order:4;margin:0;background:var(--ink);padding:10px 24px 22px}
+ header.top.open nav{display:block}
+ header.top nav ul{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0}
+ header.top nav a{display:block;font-size:26px;color:var(--mint);padding:8px 0}
+ header.top nav a:hover{color:var(--pink)}
+ header.top nav a.on{color:var(--lime)}
+ /* page tops: less whitespace */
+ .detail{padding-top:14px!important;padding-bottom:150px!important;min-height:0!important}
+ .about-grid{padding:0!important}
+ .detail .h1{margin-top:0}
+ /* photos */
+ .hv:not(.band):not(.s) img:not(.orig){height:auto}
+ /* lineup flows like text, no stray bullets */
+ .lineup{display:block;font-size:16px;line-height:1.55}
+ .lineup li{display:inline}
+ .lineup li:not(:last-child)::after{content:" •";margin:0 7px 0 4px}
+ .lineup span,.lineup a{display:inline;padding:0}
+ .lineup.arts{columns:1}
+ .lineup.arts li{display:block;margin:0 0 5px}
+ .lineup.arts li::after{display:none!important}
+ /* body copy same size as music */
+ .arts-intro,.theme-grid p,.cols p,details .body,details .body p,details .body li{font-size:16px!important;line-height:1.55}
+ summary{font-size:19px}
+ .tt-scroll{overflow:hidden}
+ section:not(.hero):not(.detail){padding:46px 0}
+ .band-wrap{padding:24px 0}
+ /* footer: same layout as desktop, smaller */
+ footer{padding:34px 0 26px}
+ .foot{grid-template-columns:1.15fr 1fr 1fr 1fr!important;gap:10px!important}
+ footer a,footer .nolink{font-size:11px!important;overflow-wrap:anywhere}
+ footer .logo img{height:auto;width:100%;max-width:86px}
+ footer ul li{margin-bottom:.55em}
+ /* esben slideshow: arrows beside the dots under the photo */
+ .slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 0}
+ .slider .slides{grid-column:1/-1;--sh:9999px;height:auto}
+ .slider .track{height:auto;align-items:flex-start}
+ .slider .slides{transition:height .3s ease}
+ .slider .sl{height:auto;padding:12px}
+ .slider button.prev,.slider button.next{position:static;transform:none;width:44px;height:44px;font-size:26px}
+ .slider .prev{grid-column:1;grid-row:2}.slider .next{grid-column:3;grid-row:2}
+ .slider .dots{grid-column:2;grid-row:2;justify-content:center;margin:0}
+}
 </style>
 </head>
-<body data-page="faq">
+<body data-page="about">
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
-    <nav aria-label="Main"><ul><li><a href="faq.html" class="on">FAQ</a></li><li><a href="about.html">ABOUT</a></li></ul></nav>
+    <nav aria-label="Main" class="home-nav" id="mainnav"><ul><li><a href="index.html#music">MUSIC</a></li><li><a href="index.html#arts">ARTS</a></li><li><a href="index.html#timetable">TIMETABLE</a></li><li><a href="index.html#info">INFO</a></li><li><a href="index.html#practical">PRACTICAL</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html" class="on">ABOUT</a></li></ul></nav>
     <a class="ticket" href="index.html#practical">TICKETS</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main id="app">
-  <section class="detail band-mint"><span class="deco grow gB" aria-hidden="true" style="right:calc(1% + 7.5vw);top:calc(3% + 7.5vw);width:clamp(56px,22vw,520px);aspect-ratio:724/784;--gd:3.4s"><img class="f1" src="Asset%2015horst.png" alt=""><img class="f2" src="Asset%2016horst.png" alt=""><img class="f3" src="Asset%2018horst.png" alt=""><img class="f4" src="Asset%2019horst.png" alt=""><img class="f5" src="Asset%2020horst.png" alt=""></span><span class="deco grow gD" aria-hidden="true" style="right:2vw;top:50%;width:clamp(56px,11vw,300px);aspect-ratio:760/784;--gd:3.6s"><img class="f1" src="Asset%2026horst.png" alt=""><img class="f2" src="Asset%2027horst.png" alt=""><img class="f3" src="Asset%2028horst.png" alt=""><img class="f4" src="Asset%2029horst.png" alt=""><img class="f5" src="Asset%2030horst.png" alt=""></span><span class="deco grow gF" aria-hidden="true" style="right:calc(6% + 4.1vw);bottom:calc(2% + 4.1vw);width:clamp(56px,12vw,520px);aspect-ratio:850/771;--gd:3.2s"><img class="f1" src="Asset%2037horst.png" alt=""><img class="f2" src="Asset%2038horst.png" alt=""><img class="f3" src="Asset%2039horst.png" alt=""><img class="f4" src="Asset%2040horst.png" alt=""><img class="f5" src="Asset%2041horst.png" alt=""></span><span class="deco grow gG m-hide" aria-hidden="true" style="left:calc(40% + 1.1vw + 22px);top:calc(1% + 1.1vw + 22px);width:clamp(56px,9vw,520px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span>
+  <section class="detail band-magenta" style="min-height:80vh"><span class="deco grow gA" aria-hidden="true" style="left:3vw;bottom:-80px;width:clamp(60px,16vw,260px);aspect-ratio:786/800;--gd:3.8s"><img class="f1" src="Asset%2010horst.png" alt=""><img class="f2" src="Asset%2011horst.png" alt=""><img class="f3" src="Asset%2012horst.png" alt=""><img class="f4" src="Asset%2013horst.png" alt=""><img class="f5" src="Asset%2014horst.png" alt=""></span><span class="deco grow gC" aria-hidden="true" style="left:46vw;bottom:70px;width:clamp(60px,7vw,120px);aspect-ratio:665/784;--gd:4.2s"><img class="f1" src="Asset%2021horst.png" alt=""><img class="f2" src="Asset%2022horst.png" alt=""><img class="f3" src="Asset%2023horst.png" alt=""><img class="f4" src="Asset%2024horst.png" alt=""><img class="f5" src="Asset%2025horst.png" alt=""></span><span class="deco grow gG" aria-hidden="true" style="right:5vw;bottom:-10px;width:clamp(60px,12vw,220px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span>
     
     <div class="wrap">
-      <h1 class="h1" style="margin-bottom:56px">FAQ</h1>
+      <h1 class="h1" style="margin-bottom:56px">ABOUT</h1>
 
-      <div style="max-width:900px">
+      <div class="about-grid">
+      <div class="about">
+        <div>
+          <h2 class="h3" style="margin-bottom:14px">MISSION</h2>
 
-      <p class="sub" style="margin:0 0 16px">General</p>
+          <p>Horst is a movement dedicated to developing talent, cities &amp; spaces. We blend &amp; celebrate the worlds of arts, architecture &amp; music. We build Labs, Exhibitions, and Festivals as momentums for the better.</p>
 
-      <details>
-        <summary>When and where is the festival held?</summary>
+                    <h2 class="h3" style="margin:48px 0 14px">HISTORY</h2>
 
-        <div class="body"><p>Horst Festival 2027 will take place from Thursday May 6 to Saturday May 8, with May 6 being a bank holiday!</p>
-<p>The address is Mechelsesteenweg 255, 1800 Vilvoorde, Belgium.</p>
-</div>
+          <p>Horst originated in 2014 on the site of the Horst Castle in Holsbeek. Over the years, it grew into an internationally renowned platform for cutting-edge electronic music and inventive in-situ art and architecture.</p>
 
-      </details>
+          <p>Horst aligns a three-day immersive music festival with longer-term trajectories in which architects are invited to create unique stages and dance floors, and in which contemporary artists are commissioned to enter into dialogue with their surroundings through site-specific new productions.</p>
 
+          <p>In 2019, Horst Arts &amp; Music moved to ASIAT, Vilvoorde, and expanded its activities by pushing the crossdisciplinary agenda, collaborating with a new curator, and installing the Lab-trajectory to inspire the next generation of young creatives and unravel their own talent.</p>
 
-      <p class="sub" style="margin:56px 0 16px">Tickets &amp; Entry</p>
+          <p>At ASIAT - a former military terrain currently being reimagined as a new urban district - Horst shapes and envisions potential futures. We examine how art, architecture, and music activate a city, its inhabitants and nurture its bottom-up development. As a catalyst of artistic experiments, Horst stimulates urban spaces in transition. With a practice that includes theoretical and self-reflexive research, as well as artistic physical output, Horst generates dynamic, attractive and accessible public spaces. In this borough of Vilvoorde, somewhat 10 km north from Brussels, Horst unearths the potential of art in public space and community-oriented collabs.</p>
 
-      <details>
-        <summary>Where can I buy tickets?</summary>
+          <p>Horst takes place outside the usual hotspots for arts in Flanders and Belgium, but strives to introduce a high-quality artistic experience to a wide audience. This urge to activate the periphery stands in close dialogue with wanting to present contemporary art outside of its conditioned white cube context, thus addressing more diverse audiences.</p>
 
-        <div class="body"><p>Tickets for Horst Festival are available exclusively through the official Horst Festival ticketshop here.</p>
-</div>
+          <p>The three-day music festival, with an experimental curated selection of newcomers alongside solid fixtures of the electronic music scene, has the ambition to transform ASIAT into a dynamic and explosive site, resonating with all kinds of audiences. It wants to show the potential of rave as a regenerative force, as a trigger for solidarity and congeniality, and as a reminder to join forces.</p>
 
-      </details>
+          <div class="ca"><div><h2 class="h3" >CONTACT</h2>
 
-      <details>
-        <summary>How many tickets can I purchase?</summary>
+          <p>For general inquiries, please email us at <a class="link" href="mailto:info@horstartsandmusic.com">info@horstartsandmusic.com</a></p>
 
-        <div class="body"><p>You can purchase up to 5 tickets per ticket type, both in first and regular release.</p>
-</div>
+          <p>For press inquiries, please email us at <a class="link" href="mailto:press@horstartsandmusic.com">press@horstartsandmusic.com</a></p>
 
-      </details>
+          </div><div><h2 class="h3" >ADDRESS</h2>
 
-      <details>
-        <summary>What ticket types will be available?</summary>
+          <p>Asiat Park,<br>Mechelsesteenweg 255,<br>1800 Vilvoorde<br>Belgium</p>
 
-        <div class="body">
-          <p>The following tickets will be available, all prices include service costs:</p>
-
-          <p>Weekend Youth Ticket (born in 2004 or later)* €139<br>Weekend First Release €199<br>Weekend Regular Release €209</p>
-
-          <p>Thursday First Release €85<br>Thursday Regular Release €89<br>Thursday Final Release €95</p>
-
-          <p>Friday First Release €85<br>Friday Regular Release €89<br>Friday Final Release €95</p>
-
-          <p>Saturday First Release €85<br>Saturday Regular Release €89<br>Saturday Final Release €95</p>
-
-          <p>Weekend Camping €85</p>
-
-          <p>*Valid ID is required, as we check identity documents at the entrance. If your ID doesn't show 2004 or later, you will need to pay the difference between the price paid for my Youth Ticket and the standard price applicable.</p>
-
+        </div></div>
         </div>
 
-      </details>
+      </div>
 
-      <details>
-        <summary>Where can I find my ticket?</summary>
+      <div class="about-photos">
+        <span class="hv "><img src="6512f7990a93b8683413da5c_horst-2.jpeg" alt="Cooling tower in clouds of smoke" loading="lazy"><img class="orig" src="6512f7990a93b8683413da5c_horst-2%20copygm.jpg" alt="" aria-hidden="true" loading="lazy"></span>
+        <span class="hv "><img src="6512f798971f08e3fd167b87_Image%2038.jpeg" alt="Base of a cooling tower behind tall grass" loading="lazy"><img class="orig" src="6512f798971f08e3fd167b87_Image%2038%20copygm.jpg" alt="" aria-hidden="true" loading="lazy"></span>
+      </div>
 
-        <div class="body">
-          <p>After purchasing, you’ll receive a confirmation email from Paylogic.</p>
-
-          <p>How to access your ticket:<br>Step 1: Open the order confirmation email from Paylogic.<br>Step 2: Click the Manage Order button, this will take you to the MyOrder environment where your ticket will appear once available.</p>
-
-          <p>Your tickets for Horst Festival will become available in the MyOrder environment 24 hours before the event.</p>
-
-          <p>Didn't receive the purchase confirmation email or deleted it by mistake? Check your spam folder for a Paylogic e-mail, just to be sure. You can request a new confirmation email <a class="link" href="https://account.paylogic.com/i-lost-my-tickets">here</a>.</p>
-
-          <p>For any questions, contact Paylogic via <a class="link" href="https://customerservice.paylogic.com/hc/en-us">this page.</a></p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>How do I view or manage my order?</summary>
-
-        <div class="body">
-          <p>You'll be able to view your order status in your MyOrder environment via your Paylogic email.</p>
-
-          <p>Step 1: Open the order confirmation email from Paylogic.<br>Step 2: Click the Manage Order button, this will take you to the MyOrder environment where your ticket will appear once available.</p>
-
-          <p>Your tickets for Horst Festival will become available in the MyOrder environment 24 hours before the event.</p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>Can I resell my ticket?</summary>
-
-        <div class="body"><p>Yes, resale will be available end of February. You'll be able to view your order status and follow resale options in your MyOrder environment via your Paylogic email.</p>
-</div>
-
-      </details>
-
-      <details>
-        <summary>Can I cancel the ticket I already have?</summary>
-
-        <div class="body"><p>No, you can’t cancel your ticket. We don’t offer a refund. If you can’t come, you can resell your tickets. More information will be available by end of February. Please note that we cannot guarantee entrance with tickets that are sold or bought on other reselling platforms or other third parties.</p>
-</div>
-
-      </details>
-
-      <details>
-        <summary>Do you offer low-income tickets?</summary>
-
-        <div class="body">
-          <p>We know that ticket prices can be a barrier. This is why we offer a limited number of low income day tickets at a 50% discount. If you are facing temporary or systemic financial difficulties, you are welcome to request one <a class="link" href="https://form.typeform.com/to/saiBZNWk">here</a>. The process is simple and without any questions asked; we trust you to make the best use of this ticket.</p>
-
-          <p>Please submit your request by Friday 16 April. You will hear from us by Friday, 30 April. Kindly note that if too many people apply for the same day, tickets will be allocated through a random selection process. If we cannot offer you your preferred day, we will do our best to propose an alternative date.</p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>How can I request an invoice?</summary>
-
-        <div class="body"><p>Go to the MyOrder section on the Paylogic platform. First, personalise your tickets. Once they have been personalised, you can request an invoice for your order directly through the platform.</p>
-</div>
-
-      </details>
-
-
-      <p class="sub" style="margin:56px 0 16px">Accessibility</p>
-
-      <details>
-        <summary>Is the festival wheelchair accessible?</summary>
-
-        <div class="body"><p>Horst prioritises accessibility for all attendees, we will update our accessibility plan for stages and artworks at the festival mid april. Each sanitary zone across the site is equipped with at least one toilet for people with disabilities. If you would like to receive more information or assistance, please get in touch via <a class="link" href="mailto:info@horstartsandmusic.com">info@horstartsandmusic.com</a>.</p>
-</div>
-
-      </details>
-
-
-      <p class="sub" style="margin:56px 0 16px">Collective Care</p>
-
-      <details>
-        <summary>What is collective care?</summary>
-
-        <div class="body">
-          <p>Collective Care at Horst is rooted in the idea that care is a shared responsibility. It is not a service provided to you, but an environment we build together, both on and off the dancefloor.</p>
-
-          <p>This approach draws from practices developed within queer and BIPOC communities, where safer spaces have long been a vital response to exclusion in nightlife. For us, it means actively looking out for one another, being mindful of the space you occupy, and respecting the boundaries of others.</p>
-
-          <p>If you want to dive deeper into the origins of our approach, you can read our editorial: Soft Power: Collective Caring for the Club.</p>
-
-          <p>The questions below make this approach tangible, so you know exactly what it looks like and how to be part of it.</p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>What does "Collective Care" actually look like at the festival?</summary>
-
-        <div class="body">
-          <p>Collective Care exists in different forms across the festival.</p>
-
-          <p>There is a dedicated space where you can step away from the crowd: quieter, lower-stimulation, with room to sit, rest, or talk to someone. Preventive materials are available there, in collaboration with Safe ‘n Sound.</p>
-
-          <p>You’ll also find Collective Care team members across the site both roaming and at fixed points. They’re approachable, visible, and there to support.</p>
-
-          <p>But Collective Care is not limited to a team or a space it also lives in how we treat each other throughout the festival. This is why we kindly ask you to take part in it yourself.</p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>When should I reach out to Collective Care (for myself of someone else)?</summary>
-
-        <div class="body">
-          <p>You can reach out if you experience or witness harassment, racism, transphobia, homophobia, ableism, misogyny, or any form of disrespectful behavior.</p>
-
-          <p>If you’re unsure, that’s already a good reason to reach out. Whether you feel overwhelmed, uncomfortable, or simply need a moment to reset, you’re welcome. It’s always better to come for something small than to wait for something to escalate.</p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>How do you approach consent, boundaries, and looking out for each other?</summary>
-
-        <div class="body"><p>Be aware of others, you’re sharing this space. Don’t assume, ask. Respect personal space. Don’t touch, stare, or approach someone in a way that could make them uncomfortable. We do not tolerate any form of discrimination, harassment, or disrespectful behavior. If boundaries are crossed, the Collective Care team may step in.</p>
-</div>
-
-      </details>
-
-      <details>
-        <summary>What happens if something uncomfortable or unsafe occurs?</summary>
-
-        <div class="body">
-          <p>You can approach the Collective Care team directly, or ask any staff member to connect you with us.</p>
-
-          <p>We listen first, and take your experience seriously. Depending on the situation, we offer support, help mediate, or, if necessary, escalate. Removal from the festival is always a last resort, but it remains an option in cases of harmful behavior.</p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>How can I contribute to a culture of care during the festival?</summary>
-
-        <div class="body">
-          <p>Collective Care starts with you. Check in with others. Respect boundaries. Be aware of your impact. If you see something that feels off, don’t ignore it, you have the agency to act, even in small ways.</p>
-
-          <p>You can approach the Collective Care team directly, or ask any staff member to connect you with us.</p>
-
-        </div>
-
-      </details>
-
-      <details>
-        <summary>How can I contact the Collective Care team with ideas, feedback, complaints or issues?</summary>
-
-        <div class="body"><p>You can reach us at <a class="link" href="mailto:collectivecare@horstartsandmusic.com">collectivecare@horstartsandmusic.com</a> with any ideas, feedback, or concerns. Your feedback helps us evolve and sharpen how we practice care.</p>
-</div>
-
-      </details>
-
-
-      <p class="sub" style="margin:56px 0 16px">Volunteers &amp; Crew</p>
-
-      <details>
-        <summary>Where can I apply as a volunteer?</summary>
-
-        <div class="body">
-          <p>Volunteers play a crucial role in bringing the festival to life, offering their invaluable time and skills at various stages—before, during, and after the event.</p>
-
-          <p>Visitor shifts will open early spring 2027. We announce through mailing &amp; <a class="link" href="https://www.instagram.com/horstartsandmusic/">Instagram</a>.</p>
-
-        </div>
-
-      </details>
-
-
-      <p class="sub" style="margin:56px 0 16px">More questions?</p>
-
-      <a class="ticket cta" href="mailto:info@horstartsandmusic.com">Contact us →</a>
       </div>
 
     </div>
@@ -691,5 +551,19 @@ body[data-page="home"] .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16p
     </ul>
   </div>
 </footer>
+<script>
+(function(){var h=document.querySelector('header.top'),b=document.querySelector('.burger');
+if(b){b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+document.querySelectorAll('header.top nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})})}
+if(window.matchMedia&&matchMedia('(hover:none)').matches){document.querySelectorAll('.hv').forEach(function(e){e.addEventListener('click',function(){e.classList.toggle('on')})})}
+function fit(){document.querySelectorAll('.tt-scroll').forEach(function(sc){var g=sc.querySelector('.tt-grid');if(!g)return;
+if(innerWidth>860){g.style.transform='';g.style.width='';g.style.minWidth='';sc.style.height='';sc.style.overflow='';return}
+var W=1500,w=sc.clientWidth;if(!w)return;g.style.width=W+'px';g.style.minWidth=W+'px';g.style.transformOrigin='0 0';g.style.transform='scale('+(w/W)+')';sc.style.overflow='hidden';sc.style.height=(g.offsetHeight*w/W)+'px'})}
+addEventListener('resize',fit);addEventListener('load',fit);fit();setTimeout(fit,600);
+var st=document.querySelector('.slider .track');
+if(st){var sf=function(){var s=st.parentElement;if(innerWidth>860){s.style.height='';return}var m=/([\d.]+)%/.exec(st.style.transform||'');var k=m?Math.round(parseFloat(m[1])/100):0;var sl=st.children[k];if(sl)s.style.height=sl.offsetHeight+'px'};
+new MutationObserver(sf).observe(st,{attributes:true,attributeFilter:['style']});addEventListener('resize',sf);addEventListener('load',sf);sf();setTimeout(sf,400)}
+})();
+</script>
 </body>
 </html>
