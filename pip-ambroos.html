@@ -205,7 +205,8 @@ header.top nav{margin-left:auto}
 .hv{position:relative;display:block;overflow:hidden;border:2pt solid var(--line);outline:2pt solid var(--line);outline-offset:8px}
 .hv img{display:block;width:100%;height:100%;object-fit:cover;border:0;outline:0;max-width:none}
 .hv img.orig{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}
-.hv:hover img.orig{opacity:1}
+@media (hover:hover){.hv:hover img.orig{opacity:1}}
+.hv.on img.orig{opacity:1}
 .hv.band{width:min(1500px,100% - 96px);margin:0 auto;height:clamp(260px,70vh,780px)}
 .hv.s{border:0;outline:0;flex:0 0 100%;height:100%}
 .hv.s img{object-fit:contain}
@@ -404,8 +405,64 @@ footer{z-index:3}
 section[id]{scroll-margin-top:120px}
 .home-nav ul{gap:clamp(10px,1.4vw,24px)}
 .home-nav a{font-size:clamp(14px,1.45vw,22px)}
-body[data-page="home"] .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16px}
+header.top .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16px}
 @media (max-width:860px){.home-nav ul{flex-wrap:wrap;justify-content:center;gap:4px 14px}.home-nav a{font-size:15px}body[data-page="home"] .ticket{font-size:15px}}
+
+/* ===== v14 ===== */
+.burger{display:none}
+@media (max-width:860px){
+ /* header: logo left, tickets + burger right */
+ header.top .wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:12px;padding:10px 0}
+ .logo img,footer .logo img{height:40px}
+ header.top .ticket{margin:0 0 0 auto;font-size:15px;padding:7px 14px;order:2}
+ .burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:40px;height:40px;padding:8px;background:none;border:0;cursor:pointer;order:3}
+ .burger span{display:block;height:3px;background:var(--fg);transition:transform .25s,opacity .25s}
+ header.top.open .burger span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+ header.top.open .burger span:nth-child(2){opacity:0}
+ header.top.open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+ header.top .wrap{position:static}
+ header.top nav{display:none;position:absolute;top:100%;left:0;right:0;width:auto;order:4;margin:0;background:var(--ink);padding:10px 24px 22px}
+ header.top.open nav{display:block}
+ header.top nav ul{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0}
+ header.top nav a{display:block;font-size:26px;color:var(--mint);padding:8px 0}
+ header.top nav a:hover{color:var(--pink)}
+ header.top nav a.on{color:var(--lime)}
+ /* page tops: less whitespace */
+ .detail{padding-top:14px!important;padding-bottom:150px!important;min-height:0!important}
+ .about-grid{padding:0!important}
+ .detail .h1{margin-top:0}
+ /* photos */
+ .hv:not(.band):not(.s) img:not(.orig){height:auto}
+ /* lineup flows like text, no stray bullets */
+ .lineup{display:block;font-size:16px;line-height:1.55}
+ .lineup li{display:inline}
+ .lineup li:not(:last-child)::after{content:" •";margin:0 7px 0 4px}
+ .lineup span,.lineup a{display:inline;padding:0}
+ .lineup.arts{columns:1}
+ .lineup.arts li{display:block;margin:0 0 5px}
+ .lineup.arts li::after{display:none!important}
+ /* body copy same size as music */
+ .arts-intro,.theme-grid p,.cols p,details .body,details .body p,details .body li{font-size:16px!important;line-height:1.55}
+ summary{font-size:19px}
+ .tt-scroll{overflow:hidden}
+ section:not(.hero):not(.detail){padding:46px 0}
+ .band-wrap{padding:24px 0}
+ /* footer: same layout as desktop, smaller */
+ footer{padding:34px 0 26px}
+ .foot{grid-template-columns:1.15fr 1fr 1fr 1fr!important;gap:10px!important}
+ footer a,footer .nolink{font-size:11px!important;overflow-wrap:anywhere}
+ footer .logo img{height:auto;width:100%;max-width:86px}
+ footer ul li{margin-bottom:.55em}
+ /* esben slideshow: arrows beside the dots under the photo */
+ .slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 0}
+ .slider .slides{grid-column:1/-1;--sh:9999px;height:auto}
+ .slider .track{height:auto;align-items:flex-start}
+ .slider .slides{transition:height .3s ease}
+ .slider .sl{height:auto;padding:12px}
+ .slider button.prev,.slider button.next{position:static;transform:none;width:44px;height:44px;font-size:26px}
+ .slider .prev{grid-column:1;grid-row:2}.slider .next{grid-column:3;grid-row:2}
+ .slider .dots{grid-column:2;grid-row:2;justify-content:center;margin:0}
+}
 </style>
 </head>
 <body data-page="artist">
@@ -413,8 +470,9 @@ body[data-page="home"] .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16p
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
-    <nav aria-label="Main"><ul><li><a href="faq.html">FAQ</a></li><li><a href="about.html">ABOUT</a></li></ul></nav>
+    <nav aria-label="Main" class="home-nav" id="mainnav"><ul><li><a href="index.html#music">MUSIC</a></li><li><a href="index.html#arts">ARTS</a></li><li><a href="index.html#timetable">TIMETABLE</a></li><li><a href="index.html#info">INFO</a></li><li><a href="index.html#practical">PRACTICAL</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">ABOUT</a></li></ul></nav>
     <a class="ticket" href="index.html#practical">TICKETS</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -445,5 +503,19 @@ body[data-page="home"] .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16p
     </ul>
   </div>
 </footer>
+<script>
+(function(){var h=document.querySelector('header.top'),b=document.querySelector('.burger');
+if(b){b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+document.querySelectorAll('header.top nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})})}
+if(window.matchMedia&&matchMedia('(hover:none)').matches){document.querySelectorAll('.hv').forEach(function(e){e.addEventListener('click',function(){e.classList.toggle('on')})})}
+function fit(){document.querySelectorAll('.tt-scroll').forEach(function(sc){var g=sc.querySelector('.tt-grid');if(!g)return;
+if(innerWidth>860){g.style.transform='';g.style.width='';g.style.minWidth='';sc.style.height='';sc.style.overflow='';return}
+var W=1500,w=sc.clientWidth;if(!w)return;g.style.width=W+'px';g.style.minWidth=W+'px';g.style.transformOrigin='0 0';g.style.transform='scale('+(w/W)+')';sc.style.overflow='hidden';sc.style.height=(g.offsetHeight*w/W)+'px'})}
+addEventListener('resize',fit);addEventListener('load',fit);fit();setTimeout(fit,600);
+var st=document.querySelector('.slider .track');
+if(st){var sf=function(){var s=st.parentElement;if(innerWidth>860){s.style.height='';return}var m=/([\d.]+)%/.exec(st.style.transform||'');var k=m?Math.round(parseFloat(m[1])/100):0;var sl=st.children[k];if(sl)s.style.height=sl.offsetHeight+'px'};
+new MutationObserver(sf).observe(st,{attributes:true,attributeFilter:['style']});addEventListener('resize',sf);addEventListener('load',sf);sf();setTimeout(sf,400)}
+})();
+</script>
 </body>
 </html>
