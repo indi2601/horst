@@ -11,7 +11,7 @@
   --head:"fuuld",sans-serif;--body:"host-grotesk",sans-serif;
   --bg:var(--ink);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--mint);--acc:var(--lime);
 }
-body[data-page="about"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--lime);--acc:var(--lime)}
+body[data-page="faq"]{--bg:var(--magenta);--fg:var(--mint);--line:var(--mint);--link:var(--lime);--hover:var(--ink);--hfill:var(--mint);--hstroke:var(--lime);--acc:var(--lime)}
 body[data-page="faq"]{--bg:var(--mint);--fg:var(--ink);--line:var(--magenta);--link:var(--lime);--hover:var(--pink);--hfill:var(--magenta);--hstroke:var(--green);--acc:var(--magenta)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
 html{scroll-behavior:smooth}
@@ -178,7 +178,7 @@ footer a:hover{color:var(--pink)}
 
 /* ===== v6 ===== */
 :root{--tbg:var(--lime);--tfg:var(--ink)}
-body[data-page="about"]{--tbg:var(--ink);--tfg:var(--lime)}
+body[data-page="faq"]{--tbg:var(--ink);--tfg:var(--lime)}
 body[data-page="faq"]{--tbg:var(--magenta);--tfg:var(--mint)}
 .deco,.mqtrack{will-change:transform;backface-visibility:hidden}
 section[id]{scroll-margin-top:90px}
@@ -463,72 +463,104 @@ header.top .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16px}
  .slider .prev{grid-column:1;grid-row:2}.slider .next{grid-column:3;grid-row:2}
  .slider .dots{grid-column:2;grid-row:2;justify-content:center;margin:0}
 }
+/* ===== v15 ===== */
+/* soundcloud link: kleiner (desktop + mobiel) */
+.detail .sc{font-size:10pt;line-height:1.5}
+/* slideshowpijlen: altijd lichtgroen met donkerdere pijl, ook bij hover/klik */
+.slider button.prev,.slider button.next,.slider button.prev:hover,.slider button.next:hover,.slider button.prev:active,.slider button.next:active,.slider button.prev:focus,.slider button.next:focus{background:var(--mint);color:var(--green);opacity:1;box-shadow:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.slider button:focus:not(:focus-visible){outline:0}
+@media (max-width:860px){
+ /* witruimte boven paginatitels */
+ .detail{padding-top:44px!important}
+ /* footer: meer ruimte na logo, gelijke ruimte tussen de 3 kolommen */
+ .foot{grid-template-columns:minmax(0,1fr) max-content max-content max-content!important;column-gap:clamp(12px,4.6vw,24px)!important}
+ .foot>div:first-child{margin-right:clamp(8px,3.5vw,22px)}
+ footer a,footer .nolink{white-space:nowrap;overflow-wrap:normal}
+ /* menu-kruisje zoals het plusje van de FAQ */
+ .burger{position:relative}
+ header.top.open .burger span{opacity:0!important}
+ header.top.open .burger::after{content:"+";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 36px/1 var(--head);color:var(--fg);transform:rotate(45deg)}
+}
+@media (max-width:359px){footer a,footer .nolink{font-size:10px!important}}
+body[data-page="faq"] .detail a.link{color:var(--magenta)}
 </style>
 </head>
-<body data-page="about">
+<body data-page="faq">
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Horst"><img src="Asset%201horst.png" alt="Horst"></a>
-    <nav aria-label="Main" class="home-nav" id="mainnav"><ul><li><a href="index.html#music">MUSIC</a></li><li><a href="index.html#arts">ARTS</a></li><li><a href="index.html#timetable">TIMETABLE</a></li><li><a href="index.html#info">INFO</a></li><li><a href="index.html#practical">PRACTICAL</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html" class="on">ABOUT</a></li></ul></nav>
+    <nav aria-label="Main" class="home-nav" id="mainnav"><ul><li><a href="index.html#music">MUSIC</a></li><li><a href="index.html#arts">ARTS</a></li><li><a href="index.html#timetable">TIMETABLE</a></li><li><a href="index.html#info">INFO</a></li><li><a href="index.html#practical">PRACTICAL</a></li><li><a href="faq.html" class="on">FAQ</a></li><li><a href="about.html">ABOUT</a></li></ul></nav>
     <a class="ticket" href="index.html#practical">TICKETS</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main id="app">
-  <section class="detail band-magenta" style="min-height:80vh"><span class="deco grow gA" aria-hidden="true" style="left:3vw;bottom:-80px;width:clamp(60px,16vw,260px);aspect-ratio:786/800;--gd:3.8s"><img class="f1" src="Asset%2010horst.png" alt=""><img class="f2" src="Asset%2011horst.png" alt=""><img class="f3" src="Asset%2012horst.png" alt=""><img class="f4" src="Asset%2013horst.png" alt=""><img class="f5" src="Asset%2014horst.png" alt=""></span><span class="deco grow gC" aria-hidden="true" style="left:46vw;bottom:70px;width:clamp(60px,7vw,120px);aspect-ratio:665/784;--gd:4.2s"><img class="f1" src="Asset%2021horst.png" alt=""><img class="f2" src="Asset%2022horst.png" alt=""><img class="f3" src="Asset%2023horst.png" alt=""><img class="f4" src="Asset%2024horst.png" alt=""><img class="f5" src="Asset%2025horst.png" alt=""></span><span class="deco grow gG" aria-hidden="true" style="right:5vw;bottom:-10px;width:clamp(60px,12vw,220px);aspect-ratio:788/784;--gd:4.4s"><img class="f1" src="Asset%2042horst.png" alt=""><img class="f2" src="Asset%2043horst.png" alt=""><img class="f3" src="Asset%2044horst.png" alt=""><img class="f4" src="Asset%2045horst.png" alt=""><img class="f5" src="Asset%2046horst.png" alt=""></span>
-    
+  <section class="detail" style="min-height:80vh">
     <div class="wrap">
-      <h1 class="h1" style="margin-bottom:56px">ABOUT</h1>
+      <h1 class="h1" style="margin-bottom:56px">FAQ</h1>
+      <details>
+        <summary>Tickets</summary>
 
-      <div class="about-grid">
-      <div class="about">
-        <div>
-          <h2 class="h3" style="margin-bottom:14px">MISSION</h2>
+        <div class="body"><p>The official ticket resale will be available from 25th of February via Ticketswap.</p>
+</div>
 
-          <p>Horst is a movement dedicated to developing talent, cities &amp; spaces. We blend &amp; celebrate the worlds of arts, architecture &amp; music. We build Labs, Exhibitions, and Festivals as momentums for the better.</p>
+      </details>
+      <details>
+        <summary>Volunteers</summary>
 
-                    <h2 class="h3" style="margin:48px 0 14px">HISTORY</h2>
+        <div class="body"><p>We still have a few volunteer shifts available for Horst Festival 2027. Want to be part of the team? Sign up <a class="link" href="https://eventication.com/events" target="_blank" rel="noopener">here</a></p>
+</div>
 
-          <p>Horst originated in 2014 on the site of the Horst Castle in Holsbeek. Over the years, it grew into an internationally renowned platform for cutting-edge electronic music and inventive in-situ art and architecture.</p>
+      </details>
+      <details>
+        <summary>How to get there</summary>
 
-          <p>Horst aligns a three-day immersive music festival with longer-term trajectories in which architects are invited to create unique stages and dance floors, and in which contemporary artists are commissioned to enter into dialogue with their surroundings through site-specific new productions.</p>
+        <div class="body">
+          <p>Horst Festival 2027 takes place from Thursday 6 to Saturday 8 May at Asiat Park with Thursday being a bank holiday.</p>
 
-          <p>In 2019, Horst Arts &amp; Music moved to ASIAT, Vilvoorde, and expanded its activities by pushing the crossdisciplinary agenda, collaborating with a new curator, and installing the Lab-trajectory to inspire the next generation of young creatives and unravel their own talent.</p>
+          <p>Address: Mechelsesteenweg 255, 1800 Vilvoorde, Belgium.</p>
 
-          <p>At ASIAT - a former military terrain currently being reimagined as a new urban district - Horst shapes and envisions potential futures. We examine how art, architecture, and music activate a city, its inhabitants and nurture its bottom-up development. As a catalyst of artistic experiments, Horst stimulates urban spaces in transition. With a practice that includes theoretical and self-reflexive research, as well as artistic physical output, Horst generates dynamic, attractive and accessible public spaces. In this borough of Vilvoorde, somewhat 10 km north from Brussels, Horst unearths the potential of art in public space and community-oriented collabs.</p>
+          <p class="arrow"><span class="ar">→</span><span>By Train &amp; Public Transport: Vilvoorde Station is a short walk/ride from the site. It is the most sustainable and efficient way to reach us.</span></p>
 
-          <p>Horst takes place outside the usual hotspots for arts in Flanders and Belgium, but strives to introduce a high-quality artistic experience to a wide audience. This urge to activate the periphery stands in close dialogue with wanting to present contemporary art outside of its conditioned white cube context, thus addressing more diverse audiences.</p>
+          <p class="arrow"><span class="ar">→</span><span>By Bike: We encourage everyone to come by bike. Ample bike parking is provided. You can also join our Horst Peloton for a collective ride from Brussels to the site.</span></p>
 
-          <p>The three-day music festival, with an experimental curated selection of newcomers alongside solid fixtures of the electronic music scene, has the ambition to transform ASIAT into a dynamic and explosive site, resonating with all kinds of audiences. It wants to show the potential of rave as a regenerative force, as a trigger for solidarity and congeniality, and as a reminder to join forces.</p>
+          <p class="arrow"><span class="ar">→</span><span>Shuttle Buses: Dedicated shuttle buses will operate throughout the weekend.</span></p>
 
-          <div class="ca"><div><h2 class="h3" >CONTACT</h2>
+          <p class="indent">The City Shuttle service provides a daily roundtrip from Ghent, Antwerp (Berchem), and Leuven. This service includes both the inbound trip to the festival and the outbound trip back to your departure city.</p>
 
-          <p>For general inquiries, please email us at <a class="link" href="mailto:info@horstartsandmusic.com">info@horstartsandmusic.com</a></p>
+          <p class="indent">You can book your tickets <a class="link" href="https://www.event-shuttle.be/en/Horstfestival_2026-2884689f#booking-start-form" target="_blank" rel="noopener">here</a>.</p>
 
-          <p>For press inquiries, please email us at <a class="link" href="mailto:press@horstartsandmusic.com">press@horstartsandmusic.com</a></p>
+          <p class="indent">The Free Shuttle service runs every 20 minutes from 11:00 till 00:30 and rides between Vilvoorde Station (platform 8), Camping and the Festival site.</p>
 
-          </div><div><h2 class="h3" >ADDRESS</h2>
+          <p class="arrow"><span class="ar">→</span><span>By Car: We recommend carpooling with friends if you must drive as parking is liiiimited.</span></p>
 
-          <p>Asiat Park,<br>Mechelsesteenweg 255,<br>1800 Vilvoorde<br>Belgium</p>
+          <p>Detailed transport schedules, shuttle routes, and bike routes will be released closer to the date.</p>
 
-        </div></div>
         </div>
 
-      </div>
+      </details>
+      <details>
+        <summary>Accessibility</summary>
 
-      <div class="about-photos">
-        <span class="hv "><img src="6512f7990a93b8683413da5c_horst-2.jpeg" alt="Cooling tower in clouds of smoke" loading="lazy"><img class="orig" src="6512f7990a93b8683413da5c_horst-2%20copygm.jpg" alt="" aria-hidden="true" loading="lazy"></span>
-        <span class="hv "><img src="6512f798971f08e3fd167b87_Image%2038.jpeg" alt="Base of a cooling tower behind tall grass" loading="lazy"><img class="orig" src="6512f798971f08e3fd167b87_Image%2038%20copygm.jpg" alt="" aria-hidden="true" loading="lazy"></span>
-      </div>
+        <div class="body">
+          <p>Horst prioritises accessibility for all attendees, ensuring that all stages and the majority of the artworks at the festival are wheelchair accessible. Each sanitary zone across the site is equipped with at least one toilet for people with disabilities.</p>
 
-      </div>
+          <p>If you would like to receive more information or assistance, please get in touch via <a class="link" href="mailto:info@horstartsandmusic.com">info@horstartsandmusic.com</a>.</p>
 
+        </div>
+
+      </details>
+      <details>
+        <summary>Asiat Park</summary>
+
+        <div class="body"><p>Our home - Asiat Park - is the former Arsenal of Instruments and Equipment for Telecommunication, which operated from 1946 to 2008. The terrain housed soldiers who were responsible for the production of components for military telecommunication. Over time Asiat Park’s vast warehouses, efficient barracks and spacious driving courts have been taken over by nature. In partnership with the City of Vilvoorde Horst has been the cultural catalyst of the site, reshaping its landscape and regenerating its buildings since 2022. Stimulating the development of Asiat Park in a fruitful longer-term collaboration</p>
+</div>
+
+      </details>
     </div>
-
   </section>
-
 </main>
 
 <footer>
