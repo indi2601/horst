@@ -463,6 +463,25 @@ header.top .ticket{font-size:clamp(14px,1.45vw,22px);padding:7px 16px}
  .slider .prev{grid-column:1;grid-row:2}.slider .next{grid-column:3;grid-row:2}
  .slider .dots{grid-column:2;grid-row:2;justify-content:center;margin:0}
 }
+/* ===== v15 ===== */
+/* soundcloud link: kleiner (desktop + mobiel) */
+.detail .sc{font-size:10pt;line-height:1.5}
+/* slideshowpijlen: altijd lichtgroen met donkerdere pijl, ook bij hover/klik */
+.slider button.prev,.slider button.next,.slider button.prev:hover,.slider button.next:hover,.slider button.prev:active,.slider button.next:active,.slider button.prev:focus,.slider button.next:focus{background:var(--mint);color:var(--green);opacity:1;box-shadow:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.slider button:focus:not(:focus-visible){outline:0}
+@media (max-width:860px){
+ /* witruimte boven paginatitels */
+ .detail{padding-top:44px!important}
+ /* footer: meer ruimte na logo, gelijke ruimte tussen de 3 kolommen */
+ .foot{grid-template-columns:minmax(0,1fr) max-content max-content max-content!important;column-gap:clamp(12px,4.6vw,24px)!important}
+ .foot>div:first-child{margin-right:clamp(8px,3.5vw,22px)}
+ footer a,footer .nolink{white-space:nowrap;overflow-wrap:normal}
+ /* menu-kruisje zoals het plusje van de FAQ */
+ .burger{position:relative}
+ header.top.open .burger span{opacity:0!important}
+ header.top.open .burger::after{content:"+";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 36px/1 var(--head);color:var(--fg);transform:rotate(45deg)}
+}
+@media (max-width:359px){footer a,footer .nolink{font-size:10px!important}}
 </style>
 </head>
 <body data-page="artist">
